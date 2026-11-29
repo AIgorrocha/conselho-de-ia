@@ -31,7 +31,7 @@ Copie a pasta inteira, incluindo as pastas ocultas, para o projeto de destino.
 Abra nova sessão na cópia e peça leitura deste arquivo e das fontes atuais.
 Copiar arquivos não transfere conversa, autenticação nem autorização de envio.
 Não copie segredos ou configurações globais. ai-memory é obrigatório na
-arquitetura completa, com instalação e organização na próxima aula. Não está
+arquitetura completa, com instalação e organização no `memoria/README.md` do kit. Não está
 configurado por este pacote. No ensaio, registre o estado observado: conexão
-autorizada e evidência da consulta, ou configuração pendente para a próxima aula.
+autorizada e evidência da consulta, ou configuração pendente.
 Namespace não é isolamento; memória não transfere conversa ou permissões.

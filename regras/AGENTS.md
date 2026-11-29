@@ -8,20 +8,24 @@ para outro computador.
 
 | Papel | Modelo | Esforço |
 |---|---|---|
-| Condutor e revisor do Codex | `gpt-6-astra` | `high` |
-| Execução média, ou condução quando escolhida | `gpt-6.1-sol` | `high` |
+| Condutor do dia a dia | `gpt-6.1-sol` | `high` |
+| Condutor de tarefa muito difícil (escolhido no seletor) e revisor | `gpt-6-astra` | `high`, `xhigh` com justificativa |
+| Execução média | `gpt-6.1-sol` | `high` |
 | Subagente nativo | `gpt-6.1-terra` | `high`, `medium` em tarefa simples delimitada |
 | Grok para leitura de volume | `grok-4.7` | `high`, `xhigh` só com justificativa de complexidade |
 | Revisor Claude opcional | `claude-opus-5-5` | `high`, somente leitura |
 
+O exemplo `config/codex-config.toml` vem na configuração de tarefa difícil
+(Astra abre, Sol é o subagente padrão). Para o dia a dia, ajuste conforme a
+seção 4 de `CAMINHOS.md`.
+
 ## Delegação nativa
 
-- Fluxo completo escolhido em 23/10/2026: planejamento Opus/Sonnet no Claude,
-  plano sanitizado em `PASSAGEM.md`, execução Sol/Terra e testes no Codex App,
-  revisão Astra high independente. Sol high conduz essa execução por escolha
-  explícita. O padrão pessoal Astra high continua disponível para outras tarefas.
-- Não exigir dois fornecedores para toda microtarefa. Alternativa: iniciar no
-  Codex e consultar Claude pelo conector existente, com pacote delimitado.
+- Condução por caminho (`CAMINHOS.md`): só Codex, Sol conduz Terra no dia a dia
+  e Astra, escolhido no seletor, conduz Sol e Terra em tarefa muito difícil.
+  O fluxo de 23/10/2026 (planejar no Claude, executar aqui) é exemplo de estudo.
+- Trocar de ferramenta: passagem de bastão manual (`PASSAGEM-DE-BASTAO.md`).
+  Não exigir dois fornecedores para toda microtarefa.
 - Toda sessão de trabalho real atribui ao menos uma tarefa útil e delimitada a
   um subagente nativo. Em tarefa pequena, a atribuição pode ser uma verificação.
 - O condutor decompõe, escolhe execução paralela apenas para trabalho
@@ -44,12 +48,13 @@ para outro computador.
 - Revisão cruzada é opcional e somente leitura. Codex pode pedir crítica ao
   Opus 5.5 high quando isso reduzir risco. O revisor devolve achados, o condutor
   confere no código, testes ou fontes e mantém a decisão final.
-- Fable é legado. Não faz parte do fluxo padrão.
+- O conector `fable-advisor` é legado e fica fora do fluxo padrão. Fable só
+  conduz no Claude Code, quando o usuário o escolhe no seletor.
 
 ## Memória comum obrigatória
 
 - ai-memory é parte obrigatória desta arquitetura; instalação e organização
-  pertencem à próxima aula. Modelo público em `memoria/` não é servidor instalado.
+  estão em `memoria/README.md`. O modelo público não é servidor instalado.
 - MCP conecta cada cliente compatível e autorizado. Não transfere conversa,
   permissões ou execução automaticamente. Declare o escopo correto.
 - `memory_query` recupera histórico e `memory_read_page` lê a decisão completa.
@@ -60,6 +65,16 @@ para outro computador.
 - Sem memória configurada, declare a etapa pendente e use passagem manual no
   ensaio. Não declare a arquitetura completa instalada. Providers LLM e
   consolidação generativa são opcionais; a camada de memória é obrigatória.
+
+## Qualidade e contexto
+
+- Ciclo de qualidade (`CICLO-DE-QUALIDADE.md`): em mudança de risco médio ou
+  alto, o implementador entrega, um revisor somente leitura em contexto limpo
+  devolve veredito, e o condutor, como crítico, confere e roda o teste. No
+  máximo 2 voltas; reprovou de novo, pare e relate. Quem fez não aprova.
+- Condutor leve: delegue leitura de volume e implementação, acompanhe a janela
+  de contexto e, passando de 40% (valor de calibragem), feche a etapa e delegue
+  o resto ou passe o bastão.
 
 ## Limites
 

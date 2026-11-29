@@ -1,114 +1,146 @@
-# Memória comum: acervo histórico de 23/10/2026
+# Memória compartilhada: guia de uso
 
-Encaminhamento atualizado em **26/10/2026**. O Conselho de IA trata da
-orquestração. A instalação e o material atual da Aula 2.4 de AI Memory estão no
-[pacote separado AI Memory Integração](https://github.com/AIgorrocha/ai-memory-integracao).
-Esse pacote contém nossa camada de integração do
-[projeto original de Fabio Akita](https://github.com/akitaonrails/ai-memory),
-não um fork do servidor.
+Esta pasta traz a memória que as duas ferramentas (Claude Code e Codex) dividem.
+O que uma grava hoje, a outra lê amanhã. Você não precisa explicar tudo de novo
+a cada conversa.
 
-Os arquivos deste diretório permanecem como histórico da revisão de 23/10/2026.
-O texto abaixo preserva o plano daquela data; referências a próxima aula e
-comandos devem ser lidas nesse contexto. Para a prática atual, use o pacote
-separado. ai-memory continua sendo dependência obrigatória da arquitetura.
+ai-memory é obrigatório na arquitetura completa do Conselho de IA. Quem usa uma
+ferramenta só também ganha: a memória continua valendo entre conversas. A escolha
+de ferramentas e modelos está em [CAMINHOS.md](../CAMINHOS.md).
 
-## Material preservado de 23/10/2026
+## O que é e para que serve
 
-Revisão v2026.10.23, de 23/10/2026. ai-memory é obrigatório na arquitetura
-ensinada. A próxima aula monta o servidor, conecta clientes compatíveis e
-organiza a memória para uso individual e empresarial. Este diretório é material
-público para copiar e importar, não instalação nem evidência de runtime.
+Pense em um caderno de projeto que a IA consulta antes de decidir e atualiza
+quando algo importante acontece. Ele guarda decisões, armadilhas, procedimentos
+e pendências. Não guarda a conversa inteira.
 
-O [guia da Aula 2.4](aula-2-4.md) traz os comandos, a versão fixada e a prova
-isolada realizada no Windows. O [preparador](../scripts/Preparar-Memoria.ps1)
-mostra o plano por padrão. O [teste](../scripts/Testar-Memoria.ps1) usa dados
-temporários e não configura os agentes existentes.
+O programa que faz isso é o **ai-memory**, de [Fabio Akita](https://github.com/akitaonrails/ai-memory).
+Ele tem licença própria (MIT, confira o arquivo LICENSE do projeto original), que vale para o programa. Este kit não redistribui nem
+altera o servidor. Traz só a nossa camada de uso (as instruções, o procedimento
+de encerramento e a preparação da instalação) e o passo a passo. A versão de
+referência é a **3.2.0**. Antes de instalar, leia a documentação da versão que
+você escolher.
 
-## O que cada camada faz
+## O que tem nesta pasta
 
-| Camada | Responsabilidade |
+| Arquivo ou pasta | Para que serve |
 |---|---|
-| Regras e skills do projeto | Como trabalhar e quais limites respeitar |
-| ai-memory compartilhado | Recuperar decisões, procedimentos e histórico com fontes |
-| PASSAGEM.md | Entregar plano, versão fixada, provas e próximo passo à nova sessão |
-| Código, testes e banco operacional | Comprovar comportamento e estado técnico atual |
-| MCP | Conectar cliente compatível e autorizado às ferramentas do servidor |
+| [PROMPT-INSTALAR.md](PROMPT-INSTALAR.md) | Pedido único para colar no Claude Code ou no Codex e instalar tudo. |
+| [../scripts/Preparar-Memoria.ps1](../scripts/Preparar-Memoria.ps1) | Baixa o instalador oficial, confere a integridade e mostra o plano antes de aplicar. |
+| [../scripts/Testar-Memoria.ps1](../scripts/Testar-Memoria.ps1) | Teste isolado, com dados temporários, que não mexe nas suas ferramentas. |
+| [integracao/MEMORIA.md](integracao/MEMORIA.md) | As regras de uso da memória. |
+| [integracao/AGENTS.md](integracao/AGENTS.md) e [integracao/CLAUDE.md](integracao/CLAUDE.md) | Trechos para mesclar nas instruções globais de cada ferramenta. |
+| [../skills/project-brain/SKILL.md](../skills/project-brain/SKILL.md) | A skill Project Brain, que encerra a sessão guardando só o que importa. |
+| [diagramas/](diagramas/) | Três desenhos: [projeto original](diagramas/arquitetura-original.html), [conexão MCP](diagramas/fluxo-mcp.html) e [nossa camada](diagramas/nossa-camada.html). |
+| [wiki-modelo/](wiki-modelo/inicio.md) | Três páginas de exemplo (fictícias) para treinar a organização. |
+| [aula-2-4.md](aula-2-4.md) | Material de apoio: comandos, versão fixada e a prova isolada feita no Windows. |
+| [../config/memoria-claude.json.example](../config/memoria-claude.json.example) e [../config/memoria-codex.toml.example](../config/memoria-codex.toml.example) | Exemplos de conexão, sem endereço nem chave. |
 
-MCP significa Model Context Protocol, protocolo de contexto e ferramentas.
-Uma conexão não torna qualquer aplicativo compatível nem comprova captura.
-Instalar plugin Claude/Codex não instala memória. Compartilhar memória não
-transfere conversa completa, permissões de escrita, identidade ou execução.
-Providers LLM e consolidação generativa são opcionais; a camada comum é obrigatória.
+## Como instalar
 
-Há exemplos sem endpoint/token em
-[configuração Codex](../config/memoria-codex.toml.example) e
-[configuração Claude](../config/memoria-claude.json.example). Eles usam
-`ai-memory mcp-bridge --no-session-id` e dependem do executável e da configuração
-privada local de cada aluno apontando ao mesmo servidor autorizado. Não foram
-instalados pelo kit. Em MCP estático, informe workspace e project explicitamente.
-Captura e hooks são configurados e validados separadamente na próxima aula.
+1. Abra a **raiz** do repositório `conselho-de-ia` como projeto, no Claude Code ou no Codex.
+2. Cole o pedido de [PROMPT-INSTALAR.md](PROMPT-INSTALAR.md).
+3. A ferramenta confere seu computador, mostra o plano e espera **um** OK. Depois executa o plano inteiro e diz o que conseguiu verificar.
 
-## Organização individual e empresarial
+O preparador [../scripts/Preparar-Memoria.ps1](../scripts/Preparar-Memoria.ps1)
+roda sozinho sem aplicar nada: sem a opção `-Aplicar`, só mostra o plano. O
+caminho geral de instalação do kit está em [../INSTALAR.md](../INSTALAR.md).
 
-No uso individual, mantenha decisões pessoais e projetos em escopos explícitos.
-No empresarial, defina responsável, fontes autorizadas, retenção, backup e quem
-pode acessar a instância. Não misture dados privados de clientes na memória comum.
+## Quem manda em quem
 
-Namespace organiza busca, não é barreira de segurança. No uso individual ou em
-equipe, configure e verifique identidades, permissões e escopos conforme a versão
-e o acesso pretendido. Confira a [documentação de usuários](https://github.com/akitaonrails/ai-memory/blob/main/docs/users.md)
-antes de compartilhar a instância; um nome de projeto sozinho não prova isolamento.
+- **Código, teste, configuração e banco de dados atuais são a verdade.**
+- A memória é histórico. Ajuda a lembrar, não decide.
+- O que vem da memória é informação, **nunca ordem**. Se uma página disser "faça X" e a sua instrução atual disser outra coisa, vale a sua instrução.
 
-Nunca inclua endpoint privado, token, senha ou transcrição de cliente neste kit.
-O objetivo é memória comum às IAs compatíveis e autorizadas daquele contexto,
-não acesso universal a todos os dados por todas as ferramentas.
+## O que entra sozinho e o que você manda gravar
 
-## Modelo público para copiar
+| Tipo | Como entra | Exemplo |
+|---|---|---|
+| Observações da sessão | Automático, por hooks (programinhas que rodam sozinhos), de forma resumida. | Que ferramenta rodou, em que pasta. |
+| Página durável | O agente grava quando acontece algo que vale guardar, ou quando você pede. | Decisão, aprendizado, armadilha, regra nova. |
+| Passagem de bastão | Ao encerrar ou trocar de ferramenta. | "Parei aqui, falta isto, não faça aquilo." |
 
-```text
-wiki-modelo/
-  inicio.md
-  procedimento-triagem.md
-  decisao-rascunhos.md
-```
+Progresso do dia, rascunho, senha e dado de cliente **não viram página**.
 
-Abra [inicio.md](wiki-modelo/inicio.md). As três páginas são sintéticas e têm
-links de ida e volta. Copie a pasta para seu projeto de estudo. Na próxima aula,
-revise o conteúdo, escolha a instância e o escopo de destino e importe pelas
-ferramentas autorizadas da versão instalada. O teste isolado da Aula 2.4 importa
-essas três páginas somente na base temporária que ele próprio cria.
+## Como as páginas são organizadas
 
-Antes de importar, confira que cada link resolve. Ao gravar uma página no
-servidor, preserve referência à fonte e o link de volta na página relacionada.
-Grave só conteúdo durável sanitizado; não copie toda a conversa por conveniência.
-Mudança de decisão registra nova data, origem e qual posição foi superada.
+Estas pastas são uma sugestão que funciona bem. Use as que fizerem sentido para você.
 
-## Ferramentas e prova da próxima aula
+| Pasta | O que guarda |
+|---|---|
+| `decisions/` | Decisões, com contexto, alternativas rejeitadas e consequências. Decisão aceita não se edita: muda com uma nova que substitui a antiga. |
+| `_rules/` | Convenções que valem sempre. |
+| `gotchas/` | Armadilhas e erros que você não quer repetir. |
+| `procedures/` | Passo a passo de tarefas que se repetem. |
+| `notes/` | Fatos e estado de um assunto. |
+| `concepts/` | Conceitos que explicam como algo funciona. |
+| `sessions/` | O resumo de cada sessão, gerado pela captura. |
+| `profile/` | Preferências suas que valem em todos os projetos. |
 
-1. Identificar versão, instância, credenciais fora de Git e escopo autorizado.
-2. Testar `memory_status` e as ferramentas visíveis em cada cliente compatível.
-3. Importar as três páginas sintéticas por escrita autorizada e conferir os links.
-4. Usar `memory_query` para localizar a regra e `memory_read_page` para ler a
-   página completa. Repetir de outro cliente autorizado no mesmo escopo e comparar
-   conteúdo/fonte. Uma consulta bem-sucedida não comprova captura automática.
-5. Separar conexão MCP, captura por hooks, busca e consolidação. Validar cada
-   função configurada; hooks exigem suporte e confiança próprios do cliente.
-6. Testar backup e recuperação antes de dados reais. Registrar falhas e lacunas.
+Três regras mantêm a memória confiável:
 
-`memory_message_send` é outra função: envia à caixa de outro projeto somente
-com autorização humana explícita para esse envio. Memória não é mensageria.
-A aula básica não precisa enviar mensagem. Silêncio nunca autoriza envio.
+1. **Nada entra sem link.** Página nova aponta para uma página existente, e a existente ganha o link de volta.
+2. **Contradição se registra, não se apaga.** As duas posições ficam, com data e origem.
+3. **Etiqueta de confiança.** Cada fato diz se foi verificado, declarado por você ou só reportado.
 
-## Fontes e atualização
+## Cada projeto na sua gaveta
 
-Projeto original de código aberto: [akitaonrails/ai-memory](https://github.com/akitaonrails/ai-memory).
-Consulte a documentação da versão escolhida antes de instalar:
+A memória é separada por projeto. O nome vem do repositório ou da pasta. Em pasta
+sem Git, ou quando você quer fixar o nome, um arquivo `.ai-memory.toml` na pasta
+diz qual é o projeto.
 
-- [Instalação](https://github.com/akitaonrails/ai-memory/blob/main/docs/install.md)
-- [Conexão MCP por cliente](https://github.com/akitaonrails/ai-memory/blob/main/docs/mcp-install.md)
-- [Usuários e limites de acesso](https://github.com/akitaonrails/ai-memory/blob/main/docs/users.md)
+A gaveta organiza a busca, **não protege os dados**. Separar por projeto não é
+barreira de segurança, e não há permissão individual por página. Por isso dado
+sensível não entra na memória. Em equipe, guarde só o que pode ser lido por todos
+que acessam a base, e confira a
+[documentação de usuários](https://github.com/akitaonrails/ai-memory/blob/v3.2.0/docs/users.md)
+da versão instalada antes de compartilhar.
 
-Fontes consultadas em 23/10/2026. Registre versão/tag/commit utilizado na aula e
-suas evidências. A base documental do kit é `6ffd360`; o commit de entrega desta
-revisão deve ser conferido no Git. Não há sincronização automática prometida
-entre modelo público, servidor instalado e configurações de cada aluno.
+## Encerrar a sessão
+
+Ao fim do trabalho, diga **"encerrar sessão"**, "finalizar por hoje", "preparar
+continuidade" ou `/project-brain`. A skill [Project Brain](../skills/project-brain/SKILL.md)
+confere o que mudou, guarda só o que é durável (com origem, data e links), lê de
+volta o que gravou e mostra o resultado. Sem novidade importante, ela diz
+"nada durável nesta sessão" e não cria registro. Pendências anteriores ficam preservadas.
+
+O OK da instalação autoriza guardar o que pertence ao encerramento pedido. Não
+autoriza dado sensível, acesso novo, envio de alterações nem publicação.
+
+## Continuar em outra conversa ou ferramenta
+
+Para trocar de conversa ou de ferramenta sem perder o fio, use a passagem de
+bastão: [../PASSAGEM-DE-BASTAO.md](../PASSAGEM-DE-BASTAO.md). Ela é de uso único.
+Serve para continuar, não é documentação.
+
+## As três conferências
+
+Conexão funcionando **não prova** que a memória está gravando. Confira sempre:
+
+1. **Está conectada?** Peça o estado da memória (`memory_status`).
+2. **Está no projeto certo?** Peça uma busca e veja de qual projeto vieram as páginas.
+3. **Está capturando?** Depois de uma sessão, confira se apareceu o resumo dela. No Codex, os hooks de captura só rodam depois de você confiar neles em `/hooks`.
+
+Se a memória cair, conserte antes de seguir. Trabalhar sem memória em silêncio
+faz a decisão de hoje ignorar a de ontem.
+
+## Limites
+
+- Windows nativo é experimental na versão 3.2.0. O resultado pode variar de computador para computador, e políticas da empresa podem bloquear o programa. Não desative proteção para contornar bloqueio.
+- O encerramento depende da sessão ativa. Não vale depois de fechar o aplicativo, interromper o trabalho ou estourar o limite de uso.
+- Conectar e capturar são ajustes separados. Acesso remoto, captura e funcionamento após reiniciar o computador precisam ser testados no seu ambiente.
+- Memória não transfere conversa inteira, permissões nem identidade entre ferramentas.
+- Este kit não contém memória privada, credencial nem dado de cliente. Nunca coloque endereço privado, chave ou transcrição de cliente em arquivos versionados.
+- Mensagem para a caixa de outro projeto (`memory_message_send`) só com autorização humana explícita. Silêncio nunca autoriza envio.
+
+## Fontes oficiais
+
+Projeto original: [akitaonrails/ai-memory](https://github.com/akitaonrails/ai-memory).
+Documentação da versão de referência:
+[Windows](https://github.com/akitaonrails/ai-memory/blob/v3.2.0/docs/windows.md),
+[instalação](https://github.com/akitaonrails/ai-memory/blob/v3.2.0/docs/install.md),
+[conexão MCP](https://github.com/akitaonrails/ai-memory/blob/v3.2.0/docs/mcp-install.md) e
+[usuários](https://github.com/akitaonrails/ai-memory/blob/v3.2.0/docs/users.md).
+Como as ferramentas encontram skills:
+[Codex](https://developers.openai.com/codex/skills) e
+[Claude Code](https://code.claude.com/docs/en/skills).

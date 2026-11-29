@@ -29,6 +29,15 @@ $files = @{
     memoryGuide = Join-Path $root 'memoria\README.md'
     memoryCodex = Join-Path $root 'config\memoria-codex.toml.example'
     memoryClaude = Join-Path $root 'config\memoria-claude.json.example'
+    opusAgent = Join-Path $root 'config\claude-agents\opus-worker.md'
+    reviewerAgent = Join-Path $root 'config\claude-agents\native-reviewer.md'
+}
+$requiredFiles = @(
+    'CAMINHOS.md', 'INSTALAR.md', 'PASSAGEM-DE-BASTAO.md', 'CICLO-DE-QUALIDADE.md',
+    'memoria\PROMPT-INSTALAR.md', 'skills\project-brain\SKILL.md'
+)
+foreach ($relative in $requiredFiles) {
+    Assert-True (Test-Path -LiteralPath (Join-Path $root $relative) -PathType Leaf) "Arquivo ausente: $relative"
 }
 foreach ($path in $files.Values) {
     Assert-True (Test-Path -LiteralPath $path -PathType Leaf) "Arquivo ausente: $path"
@@ -48,7 +57,7 @@ Assert-True ([regex]::IsMatch($text.memoryGuide, 'ai-memory.{0,32}obrigat', 'Ign
 foreach ($rules in @($text.codexRules, $text.claudeRules, $text.crossSkill)) {
     Assert-True ($rules.Contains('grok-4.7')) 'Grok 4.7 ausente no roteamento'
     Assert-True ($rules.Contains('xhigh')) 'Regra de justificativa xhigh ausente'
-    Assert-True ($rules.Contains('Fable is a legacy') -or [regex]::IsMatch($rules, 'Fable . legado')) 'Fable nao marcado como legado'
+    Assert-True ([regex]::IsMatch($rules, 'fable-advisor[\s\S]{0,80}(legado|legacy)', 'IgnoreCase')) 'Conector fable-advisor nao marcado como legado'
     Assert-True ([regex]::IsMatch($rules, 'opcional|optional', 'IgnoreCase')) 'Revisao cruzada nao indicada como opcional'
 }
 Assert-True ($text.codexRules.Contains('gpt-6.1-sol') -and $text.codexRules.Contains('gpt-6.1-terra')) 'Matriz Codex incorreta'
@@ -63,6 +72,11 @@ foreach ($agent in @($text.claudeAgentHigh, $text.claudeAgentMedium)) {
 }
 Assert-True ($text.claudeAgentHigh.Contains('effort: high')) 'Agente Claude high incorreto'
 Assert-True ($text.claudeAgentMedium.Contains('effort: medium')) 'Agente Claude medium incorreto'
+Assert-True ($text.opusAgent.Contains('claude-opus-5-5') -and $text.opusAgent.Contains('Agent') -and $text.opusAgent.Contains('Task')) 'Agente opus-worker incorreto'
+Assert-True ($text.reviewerAgent.Contains('tools: Read, Grep, Glob')) 'Revisor Claude nao e somente leitura'
+foreach ($rules in @($text.codexRules, $text.claudeRules)) {
+    Assert-True ($rules.Contains('CAMINHOS.md') -and $rules.Contains('CICLO-DE-QUALIDADE.md')) 'Regras sem referencia a CAMINHOS.md e CICLO-DE-QUALIDADE.md'
+}
 Assert-True ($claudeConfigObject.model -eq 'claude-opus-5-5') 'Config Claude nao usa Opus 5.5'
 Assert-True ($claudeConfigObject.effortLevel -eq 'medium') 'Config Claude padrao nao e medium'
 Assert-True ($claudeConfigObject.env.CLAUDE_CODE_SUBAGENT_MODEL -eq 'claude-sonnet-5-5') 'Subagente Claude incorreto'
@@ -71,12 +85,12 @@ foreach ($role in @('solAgent', 'astraAgent')) {
     foreach ($field in @('name =', 'description =', 'developer_instructions =', 'model_reasoning_effort = "high"')) {
         Assert-True ($text[$role].Contains($field)) "Campo ausente em ${role}: $field"
     }
-    Assert-True ($text[$role].Contains('nao crie subagentes')) "Recursao nao proibida em $role"
+    Assert-True ([regex]::IsMatch($text[$role], 'n[aã]o crie subagentes')) "Recursao nao proibida em $role"
     Assert-True ($text[$role].Contains('herdadas')) "Heranca de permissoes ausente em $role"
 }
 Assert-True ($text.solAgent.Contains('model = "gpt-6.1-sol"')) 'Modelo Sol incorreto'
 Assert-True ($text.astraAgent.Contains('model = "gpt-6-astra"')) 'Modelo Astra incorreto'
-Assert-True ($text.astraAgent.Contains('Nao altere arquivos')) 'Revisor sem limite de escrita'
+Assert-True ([regex]::IsMatch($text.astraAgent, 'N[aã]o altere arquivos')) 'Revisor sem limite de escrita'
 Assert-True ($text.grokConfig.Contains('default = "grok-4.7"')) 'Config Grok interativa desatualizada'
 Assert-True ($text.grokIsolated.Contains('default = "grok-4.7"')) 'Config Grok isolada desatualizada'
 Assert-True ($text.grokSkill.Contains('"--model", "grok-4.7"')) 'Skill Grok sem modelo 4.7'
@@ -86,7 +100,7 @@ Assert-True ($text.grokSkill.Contains('Never falls back to a paid API key')) 'Sk
 Assert-True ($text.grokSkill.Contains("`$env:USERPROFILE = `$isolatedProfile")) 'Isolamento nao define perfil de usuario'
 Assert-True (-not $text.grokSkill.Contains('$env:HOME =')) 'Skill Grok modifica HOME'
 Assert-True ($text.fableSkill.Contains('explicitly request Fable')) 'Fable nao limitado a pedido explicito'
-Assert-True ((Get-Content -LiteralPath $files.fableCommand -Raw).Contains('LEGADO: use somente quando o usuario pedir Fable explicitamente')) 'Wrapper Fable nao marcado como legado'
+Assert-True ([regex]::IsMatch((Get-Content -LiteralPath $files.fableCommand -Raw -Encoding UTF8), 'LEGADO: use somente quando o usu[aá]rio pedir Fable explicitamente')) 'Wrapper Fable nao marcado como legado'
 Assert-True ($text.claudeWorker.Contains("TimeoutSeconds = 180")) 'Adaptador Claude sem timeout padrao real'
 Assert-True ($text.claudeWorker.Contains('$process.Kill()')) 'Adaptador Claude sem corte de processo'
 Assert-True ($text.claudeWorker.Contains("'claude-opus-5-5'")) 'Adaptador nao suporta Opus 5.5'

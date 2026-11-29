@@ -17,7 +17,7 @@ through the existing connector is an alternative.
 
 | Main platform | Conductor | Native leaf agents |
 |---|---|---|
-| Codex | `gpt-6-astra`, high by default; `gpt-6.1-sol`, high when explicitly chosen | `gpt-6.1-sol`, high for medium work; `gpt-6.1-terra`, high for simple bounded work |
+| Codex | `gpt-6.1-sol`, high for daily work; `gpt-6-astra`, high for very hard tasks when chosen in the selector | `gpt-6.1-sol`, high for medium work; `gpt-6.1-terra`, high for simple bounded work |
 | Claude Code | `claude-opus-5-5`, medium by default, high for complex work | `claude-sonnet-5-5`, high by default, medium for simple bounded work |
 
 - Every real work session assigns at least one useful bounded task to a native
@@ -41,13 +41,18 @@ through the existing connector is an alternative.
   Opus 5.5 high; Claude may ask Codex Astra high. Grok may ask either. One
   bounded review per need. The conductor confronts findings with local source,
   code, tests, or primary evidence.
-- Fable is a legacy option only when the user explicitly requests it. It is
-  not in default routing.
+- The `fable-advisor` connector (bin/fable-advisor.cmd, skills/fable-advisor) is
+  legacy and outside default routing. In Claude Code, Fable may conduct a very
+  hard task only when the user picks it in the model selector, with Opus
+  (`opus-worker` agent) and Sonnet executing. It is not the daily default.
+- Quality cycle (CICLO-DE-QUALIDADE.md): for medium or high risk, a read-only
+  reviewer in clean context checks the implementer's work; at most two rounds;
+  whoever wrote it never approves it.
 
 ## Memory and evidence
 
 Shared ai-memory is required in this taught architecture. Installation and
-organization are covered in the next lesson; the public memoria/ model is not
+organization are covered in memoria/README.md; the public memoria/ model is not
 an installed server. Without setup, declare the pending layer and use a manual
 PASSAGEM.md rehearsal, not a claim of complete architecture. LLM providers and
 generative consolidation remain optional.

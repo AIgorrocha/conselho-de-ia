@@ -1,114 +1,100 @@
 # Conselho de IA
 
-Kit público de orquestração para Codex e Claude Code, com orientações para os aplicativos e adaptadores de Grok CLI: regras,
-configurações, delegação, conectores e revisão. Revisão **v2026.11.08**, de
-**8 de novembro de 2026**. A plataforma em que o trabalho começa mantém a
-condução; trocar de plataforma é uma opção, não uma etapa obrigatória.
-É uma preferência de trabalho, não um ranking universal entre fornecedores.
+O jeito de trabalhar com IA que usamos no dia a dia, em um repositório só:
+um agente principal que conduz, subagentes que executam, um revisor que só lê,
+regras em um lugar só, memória compartilhada entre conversas e ferramentas, e a
+passagem de bastão para continuar de onde parou. Vale para o Claude Code e para
+o Codex, nos aplicativos ou no terminal, usando uma ferramenta só ou as duas.
 
-ai-memory é a dependência obrigatória de memória comum. Sua instalação e nossa
-camada de integração estão no [pacote separado AI Memory Integração](https://github.com/AIgorrocha/ai-memory-integracao).
-O servidor original é o projeto open source de
-[Fabio Akita](https://github.com/akitaonrails/ai-memory). O pacote de integração
-não é um fork do servidor nem uma instalação automática do Conselho.
+Revisão **v2026.11.29**, de **29 de novembro de 2026**. É uma preferência de
+trabalho, não um ranking entre fornecedores. Os nomes de modelo mudam com o
+tempo; os papéis ficam.
 
 [Abrir o site](https://aigorrocha.github.io/conselho-de-ia/) ·
-[Ler o método](GUIA.md) · [Ver o diagrama](diagrama/arquitetura-multimodelo.html) ·
-[Pacote de memória comum](https://github.com/AIgorrocha/ai-memory-integracao)
+[Escolher o caminho](CAMINHOS.md) · [Instalar](INSTALAR.md) ·
+[Ler o método](GUIA.md) · [Ver o diagrama](diagrama/arquitetura-multimodelo.html)
 
-Novidade: [seguranca, continuidade, TDD e backups](SEGURANCA-E-OPERACAO.md).
-O [roteador experimental para CLIs](roteadores/README.md) usa papeis explicitos,
-sem API JEV. Testes offline nao comprovam OAuth real ou suporte ao Codex App,
-Grok e Kimi. Protecao de trafego web e roteamento de modelos sao integracoes
-diferentes; nenhuma e ativada automaticamente por este kit.
+## Comece por aqui
 
-O [acervo de memória de 23/10/2026](memoria/README.md) permanece como histórico,
-incluindo o preparador Windows e o teste isolado do ai-memory 3.2.0. O material
-atual da Aula 2.4 está no pacote separado; conexão, captura e persistência exigem
-validação na instalação do aluno.
-
-## Fluxo de trabalho e passagem opcional
-
-1. Comece na plataforma escolhida. No Codex, Astra high conduz por padrão;
-   Sol 6.1 pode conduzir quando escolhido. No Claude Code, Opus 5.5 conduz.
-2. Atribua objetivo, arquivos, fontes, aceite e limites aos trabalhadores
-   nativos: Sol 6.1/Terra 6.1 no Codex e Sonnet 5.5 no Claude Code.
-3. O condutor integra, testa e apresenta evidências. Quando útil, peça revisão
-   cruzada consultiva, somente leitura, da versão fixada em contexto separado.
-4. Consulte e mantenha ai-memory no escopo autorizado. Ela preserva decisões e
-   histórico, sem transferir automaticamente conversa, permissões ou ações.
-
-O exemplo do curso de 23/10/2026 planejava com Opus/Sonnet e passava a execução
-para Sol/Terra, com revisão independente Astra high. Essa sequência continua
-como opção de estudo, não como obrigação de planejar no Claude e executar no Codex.
-Ao trocar de plataforma, fixe plano, fontes, versão, provas e permissões em
-`PASSAGEM.md`, encerre a escrita anterior e abra uma sessão nova.
-
-Também é possível começar no Codex App e consultar Claude pelo conector existente
-`bin/claude-worker.ps1`. Não é obrigatório usar dois fornecedores em toda
-microtarefa. Cada fase preserva sua plataforma e seus subagentes nativos.
-
-## Papéis e modelos
-
-| Plataforma | Principal | Subagentes nativos |
+| Passo | O que fazer | Arquivo |
 |---|---|---|
-| Codex | `gpt-6-astra`, `high`; Sol 6.1 quando escolhido para conduzir | `gpt-6.1-sol`, `high`, para execução média; `gpt-6.1-terra`, `high`, para tarefas simples |
-| Claude Code | `claude-opus-5-5`, `medium`; `high` para tarefas complexas | `claude-sonnet-5-5`, `high`; `medium` para tarefas simples |
-| Grok CLI | `grok-4.7`, `high`, para volume, pesquisa e normalização | Delegação textual somente leitura, sem redelegação |
+| 1 | Escolher: só Claude Code, só Codex ou as duas ferramentas | [CAMINHOS.md](CAMINHOS.md) |
+| 2 | Instalar pelo aplicativo, com um pedido pronto | [INSTALAR.md](INSTALAR.md) |
+| 3 | Treinar com dados fictícios | [exemplos/curso-agentes-skills](exemplos/curso-agentes-skills/LEIA-ME.md) |
+| 4 | Usar no trabalho real, com revisão e passagem de bastão | [CICLO-DE-QUALIDADE.md](CICLO-DE-QUALIDADE.md) e [PASSAGEM-DE-BASTAO.md](PASSAGEM-DE-BASTAO.md) |
 
-Toda sessão principal de trabalho delega ao menos um pacote útil. Até três filhos
-simultâneos, dono explícito por arquivo, paralelo para trabalho independente e
-sequência para dependências. O condutor integra e testa. Delegação é política de
-instrução, não um hook que inicia processos automaticamente.
+## O que tem aqui
 
-Revisão cruzada é opcional e consultiva: Codex pode consultar Opus 5.5 `high`; Claude pode
-consultar Astra `high`; Grok pode consultar um deles. Revisores são somente
-leitura e não redelegam. Fable saiu do fluxo padrão; seus arquivos permanecem
-como legado.
+| Assunto | Em uma frase | Onde está |
+|---|---|---|
+| Caminhos e modelos | Qual ferramenta usar, quem conduz e quem executa em cada caso | [CAMINHOS.md](CAMINHOS.md) |
+| Método | A divisão de trabalho, os limites e o porquê de cada regra | [GUIA.md](GUIA.md) |
+| Regras | Um núcleo de comportamento e o roteamento de modelos, iguais nas duas ferramentas | [regras/nucleo](regras/nucleo/README.md), `regras/CLAUDE.md`, `regras/AGENTS.md` |
+| Subagentes | Executores e revisor com modelo e esforço fixos | `config/claude-agents`, `config/codex-agents` |
+| Ciclo de qualidade | Quem fez não aprova: revisor somente leitura, no máximo duas voltas | [CICLO-DE-QUALIDADE.md](CICLO-DE-QUALIDADE.md) |
+| Contexto | Condutor leve, limite de janela e painel de uso | [CICLO-DE-QUALIDADE.md](CICLO-DE-QUALIDADE.md), [mods](mods/README.md) |
+| Memória | Decisões e aprendizados que valem entre conversas e entre ferramentas | [memoria](memoria/README.md) |
+| Passagem de bastão | Continuar em outra conversa ou na outra ferramenta, nos dois sentidos | [PASSAGEM-DE-BASTAO.md](PASSAGEM-DE-BASTAO.md) |
+| Segurança e operação | Continuidade, testes e cópias de segurança | [SEGURANCA-E-OPERACAO.md](SEGURANCA-E-OPERACAO.md) |
+| Qualidade, contexto e dados | Critérios para validar memória, RAG e conectores | [QUALIDADE-CONTEXTO-DADOS.md](QUALIDADE-CONTEXTO-DADOS.md) |
 
-## Prática para alunos
+## Quem conduz e quem executa
 
-Abra o [exemplo completo de agentes e skills](exemplos/curso-agentes-skills/LEIA-ME.md).
-O exemplo de 23/10/2026 começa pelo plano Opus/Sonnet, passa para Sol 6.1 na
-execução por escolha explícita, Terra na triagem e Astra na revisão independente.
-É uma sequência opcional de estudo. Inclui
-árvores, arquivos válidos, prompts, gabarito e passagem de contexto entre plataformas.
-A configuração é um exemplo; a execução deve ser confirmada na instalação do aluno.
+| Ferramenta | Dia a dia | Tarefa muito difícil | Revisão |
+|---|---|---|---|
+| Claude Code | Opus conduz, Sonnet executa | Fable, escolhido no seletor, conduz; Opus e Sonnet executam | `native-reviewer`, somente leitura |
+| Codex | Sol conduz, Terra executa | Astra conduz; Sol e Terra executam | Revisor independente, em contexto novo |
+| As duas | Cada uma com seu condutor; memória comum e passagem de bastão ligam as duas | Uma planeja ou faz, a outra executa ou revisa | Revisão cruzada opcional, somente leitura |
 
-## Comece pelo aplicativo
+Regras que valem sempre: no máximo três subagentes ao mesmo tempo, um dono por
+arquivo, resumo de até 400 palavras, subagente não cria subagente, quem fez não
+aprova o próprio trabalho, e nada de repetição automática sem pedido e limite
+declarados. O detalhe, com os nomes exatos de modelo e de agente, está em
+[CAMINHOS.md](CAMINHOS.md).
 
-1. Leia [GUIA.md](GUIA.md), que explica a divisão de trabalho e os limites.
-2. Copie a pasta `exemplos/curso-agentes-skills/`, incluindo as pastas ocultas,
-   para uma pasta de estudo, por exemplo `C:\mentoria\aurora-servicos-teste`.
-3. No aplicativo do Claude, entre na aba Code e abra essa cópia como projeto.
-   No Codex, abra a cópia como projeto no aplicativo. Use uma conversa nova,
-   sua própria conta e o modo de permissões escolhido para a prática.
-4. Leia o LEIA-ME do exemplo e confira os arquivos fictícios `contexto.md` e
-   `casos.md`. Faça a prática na ordem indicada e confira modelos, agentes,
-   skills e resultados na atividade do aplicativo.
-5. Ao passar para outra plataforma, use `PASSAGEM.md`, confira as fontes e
-   encerre a escrita anterior. Registre o que foi efetivamente executado.
-6. A [camada de memória comum](https://github.com/AIgorrocha/ai-memory-integracao)
-   tem configuração e testes próprios. A passagem manual permite estudar o
-   exercício e registrar essa configuração como pendente. A arquitetura
-   completa continua exigindo ai-memory configurado e validado.
+Delegação é política de instrução, não um mecanismo que inicia processos
+sozinho. Arquivo de configuração não prova execução: confira o modelo e o
+agente efetivos na atividade do aplicativo.
 
-O início da prática usa os aplicativos. As CLIs e seus adaptadores são um
-caminho opcional, apresentado nas seções avançadas abaixo. Confira os requisitos
-apenas quando escolher esse caminho.
+## Memória compartilhada
 
-O kit não instala CLIs nem inclui autenticação. Não substitua suas configurações
-inteiras pelos exemplos. Não copie configurações privadas para este repositório.
-Editar configuração não altera modelo ou esforço de uma sessão já aberta.
+A memória comum é o [ai-memory](https://github.com/akitaonrails/ai-memory),
+projeto open source de Fabio Akita, com licença MIT própria. Este repositório não
+é um fork do servidor e não o redistribui: traz a camada de integração, o
+pedido de instalação e a skill Project Brain, na pasta [memoria](memoria/README.md).
+O ai-memory é obrigatório na arquitetura completa. Sem ele dá para estudar o
+método com a passagem de bastão por arquivo, declarando a memória como pendente.
+
+Memória é histórico, não ordem: código, teste e configuração atuais são a
+verdade. Ela não transfere conversa, permissões nem autorizações.
+
+## Trabalhar com as duas ferramentas
+
+O caminho padrão é a passagem de bastão manual: você fecha a etapa em uma
+ferramenta, deixa a passagem e continua na outra, em conversa nova, com a mesma
+pasta aberta. Funciona nos dois sentidos e em qualquer versão dos aplicativos.
+O passo a passo está em [PASSAGEM-DE-BASTAO.md](PASSAGEM-DE-BASTAO.md).
+
+O exemplo de estudo em `exemplos/curso-agentes-skills/` planeja com Opus e
+Sonnet e executa com Sol e Terra, com revisão independente do Astra. É uma
+sequência para treinar a passagem, não uma obrigação de planejar em uma
+ferramenta e executar na outra.
+
+Conectores para uma ferramenta chamar a outra sem trocar de janela existem e
+são opcionais. Estão nas seções avançadas abaixo.
+
+## O que este kit não faz
+
+- Não instala aplicativos nem CLIs e não inclui autenticação.
+- Não substitui as suas configurações: os exemplos são para mesclar.
+- Não altera modelo ou esforço de uma conversa já aberta.
+- Não concede autorização para enviar, publicar, pagar, apagar, fazer commit,
+  push ou deploy.
 
 O protocolo reutilizável está em `prompts/multimodelo.md`. Pode ser colado na
-conversa ou instalado em `~/.codex/prompts/multimodelo.md` se sua versão suporta
-prompts personalizados. A presença de `/prompts:multimodelo` no menu do aplicativo
-depende do runtime; instalar o arquivo não comprova essa disponibilidade.
-
-[Qualidade, contexto e dados](QUALIDADE-CONTEXTO-DADOS.md) complementa o método
-com critérios para priorizar qualidade, escolher tarefas por capacidade e validar
-memória, RAG, MCP e pilotos sem presumir que configuração prova runtime.
+conversa ou instalado como prompt personalizado, se a sua versão tiver suporte.
+O [roteador experimental para CLIs](roteadores/README.md) usa papéis explícitos
+e não é ativado por este kit.
 
 ## Configuração avançada e adaptadores opcionais de terminal
 
@@ -119,6 +105,7 @@ memória, RAG, MCP e pilotos sem presumir que configuração prova runtime.
 | `regras/AGENTS.md` | `~/.codex/AGENTS.md` |
 | `regras/CLAUDE.md` | `~/.claude/CLAUDE.md` |
 | `regras/grok-rules-routing.md` | `~/.grok/rules/00-routing.md` |
+| `regras/nucleo/` | `~/.ia/`, o núcleo de comportamento comum às ferramentas ([como funciona](regras/nucleo/README.md)) |
 
 Leia e mescle com as instruções existentes. No Windows, `~` representa o diretório
 do usuário. Ajuste os caminhos para sua instalação.
@@ -134,10 +121,14 @@ do usuário. Ajuste os caminhos para sua instalação.
 | `config/claude-agents/native-worker.md` | `~/.claude/agents/native-worker.md`, Sonnet em `high` |
 | `config/claude-agents/native-worker-medium.md` | `~/.claude/agents/native-worker-medium.md`, Sonnet em `medium` |
 | `config/claude-agents/native-reviewer.md` | `~/.claude/agents/native-reviewer.md`, revisor somente leitura, Sonnet em `high` |
+| `config/claude-agents/opus-worker.md` | `~/.claude/agents/opus-worker.md`, execução média em Opus quando Fable conduz |
 
 No Claude, escolha esses agentes customizados para fixar modelo e esforço, em vez
-de um agente embutido que force outro modelo. No Codex, `[agents]` define Sol
-como trabalhador nativo padrão; o agente Terra recebe tarefas simples. Confira o modelo efetivo no seletor e na atividade do aplicativo. Ao usar um adaptador de terminal, confira também os registros da CLI.
+de um agente embutido que force outro modelo. No Codex, o exemplo de
+`config.toml` vem na configuração de tarefa difícil: Astra abre as conversas e
+`[agents]` define Sol como trabalhador nativo padrão, com Terra para tarefas
+simples. Para o dia a dia (Sol conduz, Terra executa), veja a seção 4 de
+[CAMINHOS.md](CAMINHOS.md). Confira o modelo efetivo no seletor e na atividade do aplicativo. Ao usar um adaptador de terminal, confira também os registros da CLI.
 Disponibilidade e nomes podem variar conforme versão e assinatura.
 
 Para agentes Codex nomeados, há Sol, Terra e Astra em `config/codex-agents/`.
@@ -147,7 +138,7 @@ Copie-os para `~/.codex/agents/` e use o mecanismo de agentes da sua versão.
 
 Em mudança de risco médio ou alto, o resultado de quem implementou passa por um
 revisor de contexto limpo e somente leitura, com critérios de aceite escritos:
-`native-reviewer` no Claude Code, `astra-reviewer` no Codex. Reprovou, os achados
+`native-reviewer` no Claude Code, `astra_reviewer` no Codex. Reprovou, os achados
 voltam para correção, no máximo duas voltas; reprovou de novo, pare e relate. O
 condutor faz o papel de crítico e prova o resultado com teste local antes de
 aceitar. O passo a passo e os pedidos prontos estão em `CICLO-DE-QUALIDADE.md`.
@@ -160,15 +151,20 @@ Copie as pastas ativas de `skills/` para o diretório da ferramenta, por exemplo
 - `cross-model-memory`: planejamento, execução, revisão e memória comum obrigatória.
 - `grok-delegation`: leitura isolada, PTY no Windows, limites e síntese.
 - `claude-worker`: chamada delimitada ao Sonnet ou revisão pelo Opus.
+- `project-brain`: fechamento de sessão, que grava na memória só o que é durável.
 
 O ai-memory é obrigatório na arquitetura ensinada e não vem instalado no kit.
 MCP (Model Context Protocol, protocolo de contexto e ferramentas) conecta cada
 cliente compatível e autorizado ao servidor escolhido. Não conecta qualquer
 aplicativo universalmente. Instalação, organização pessoal/empresarial e testes
-ficam no [pacote próprio AI Memory Integração](https://github.com/AIgorrocha/ai-memory-integracao).
+ficam em [memoria/README.md](memoria/README.md).
 Não publique endpoints ou credenciais.
 
-### Claude para Codex
+### Claude para Codex, plugin opcional
+
+O caminho padrão para trocar de ferramenta é a passagem manual de
+[PASSAGEM-DE-BASTAO.md](PASSAGEM-DE-BASTAO.md). O plugin abaixo é uma opção
+para quem quer delegar sem trocar de janela.
 
 O [plugin oficial `openai/codex-plugin-cc`](https://github.com/openai/codex-plugin-cc)
 oferece `/codex:rescue` para delegar trabalho e `/codex:transfer` para criar uma
@@ -232,10 +228,10 @@ descartável antes de usar em trabalho real.
 
 O site estático usa GitHub Pages com a branch `main` e a raiz do repositório.
 `index.html` e `diagrama/arquitetura-multimodelo.html` distinguem a orquestração
-da dependência externa de memória. O diagrama preserva o exemplo opcional de
+da memória comum, que tem servidor próprio. O diagrama preserva o exemplo opcional de
 passagem de 23/10/2026. O PNG antigo é um registro histórico
 de 07/10/2026 e não acompanha as revisões atuais. O site não tem backend nem coleta
-de formulários. O preparador Windows legado só instala o binário quando executado
+de formulários. O preparador Windows só instala o binário quando executado
 com `-Aplicar`.
 
 ## Limites e segurança

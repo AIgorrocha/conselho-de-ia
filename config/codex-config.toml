@@ -3,6 +3,12 @@
 # inteiro: cole ou funda estas chaves nas secoes correspondentes do seu
 # config.toml existente. Nomes de perfil foram renomeados para termos
 # neutros (eram nomes de projeto internos do autor).
+#
+# ATENCAO: este exemplo vem na configuracao de TAREFA DIFICIL (Astra abre as
+# conversas e Sol e o subagente padrao). Para o DIA A DIA (Sol conduz, Terra
+# executa), use o perfil curso-sol ou troque, ao mesclar, model para
+# "gpt-6.1-sol" e default_subagent_model para "gpt-6.1-terra". Veja a secao 4
+# de CAMINHOS.md.
 
 model = "gpt-6-astra"
 model_reasoning_effort = "high"
@@ -14,18 +20,18 @@ default_subagent_reasoning_effort = "high"
 max_concurrent_threads_per_session = 3
 max_depth = 1
 
-# Perfil de uso diario / condutor padrao.
-[profiles.padrao]
+# Perfil de tarefa dificil: Astra conduz.
+[profiles.tarefa-dificil]
 model = "gpt-6-astra"
 model_reasoning_effort = "high"
 
-# Perfil explicito de condutor (mesmos valores do padrao; existe para deixar
-# a intencao clara quando voce troca de perfil na CLI).
+# Perfil explicito de condutor de tarefa dificil (mesmos valores do perfil
+# acima; existe para deixar a intencao clara quando voce troca de perfil na CLI).
 [profiles.condutor]
 model = "gpt-6-astra"
 model_reasoning_effort = "high"
 
-# Perfil explícito para tarefas complexas, com high igual ao padrão atual.
+# Perfil explícito para tarefas complexas, com high igual ao perfil de tarefa difícil.
 [profiles.condutor-complexo]
 model = "gpt-6-astra"
 model_reasoning_effort = "high"
@@ -36,7 +42,7 @@ model_reasoning_effort = "high"
 model = "gpt-6.1-terra"
 model_reasoning_effort = "high"
 
-# Variante explicitamente escolhida para a prática do curso.
+# Dia a dia e pratica do curso: Sol conduz.
 [profiles.curso-sol]
 model = "gpt-6.1-sol"
 model_reasoning_effort = "high"

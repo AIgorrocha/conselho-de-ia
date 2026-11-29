@@ -72,7 +72,7 @@ somente leitura, com `PASSAGEM.md` sanitizado, quatro turnos e 180 segundos.
 Só execute após pedido explícito e com o pacote de revisão preenchido. Sem
 execução, mostre como exemplo de comando, nunca como parecer recebido.
 
-ai-memory é obrigatório na arquitetura completa. A próxima aula instala e
+ai-memory é obrigatório na arquitetura completa. O `memoria/README.md` do kit instala e
 organiza a memória comum para uso individual e empresarial; este material não
 instala servidor. O ensaio atual registra essa camada como pendente.
 Se houver ai-memory previamente instalado e autorizado, demonstre `memory_query` para

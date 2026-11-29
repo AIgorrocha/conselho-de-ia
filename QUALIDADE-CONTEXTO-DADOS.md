@@ -17,12 +17,12 @@ de roteamento, não garantias de disponibilidade ou de runtime.
 
 ## Roteamento e responsabilidade
 
-- Fluxo principal escolhido em 23/10/2026: Opus/Sonnet planejam no Claude,
+- Fluxo de exemplo de 23/10/2026 (o caminho está em `CAMINHOS.md`): Opus/Sonnet planejam no Claude,
   `PASSAGEM.md` leva o plano ao Codex App, Sol/Terra executam e testam, Astra high
   faz revisão independente. É preferência escolhida, não ranking universal.
   Microtarefas não precisam atravessar dois fornecedores. Alternativa: começar
   no Codex e consultar Claude pelo conector existente com pacote delimitado.
-- Codex: Astra high conduz por padrão; Sol 6.1 executa tarefas médias ou conduz quando escolhido; Terra 6.1 recebe tarefas simples delimitadas. Claude Code: Opus
+- Codex: Sol 6.1 conduz o dia a dia, com Terra 6.1 nas tarefas delimitadas; em tarefa muito difícil, Astra high conduz, com Sol na execução média e Terra nas simples. Claude Code: Opus
   5.5 conduz; Sonnet 5.5 recebe tarefas delimitadas. Use os esforços dos exemplos
   do kit como padrão ajustável, não como ranking absoluto de modelos.
 - Grok é opcional para leitura de volume, pesquisa, comparação e normalização.
@@ -34,7 +34,7 @@ de roteamento, não garantias de disponibilidade ou de runtime.
 
 ## Contexto, memória e bancos
 
-- ai-memory é obrigatório na arquitetura ensinada. A [próxima aula](memoria/README.md)
+- ai-memory é obrigatório na arquitetura ensinada. O [guia de memória](memoria/README.md)
   monta e organiza a memória comum para uso individual e empresarial. O modelo
   público do kit não instala servidor nem comprova runtime. Providers LLM e
   consolidação generativa permanecem opcionais, sem tornar a memória opcional.

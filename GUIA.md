@@ -1,16 +1,18 @@
 # Como organizar um conselho de IAs
 
-Revisão de 26/10/2026. O Conselho organiza a orquestração na plataforma escolhida:
-Astra high conduz por padrão no Codex, Sol 6.1 quando escolhido; Opus 5.5 conduz
-no Claude Code. Cada fase mantém seus trabalhadores nativos e um condutor.
+Revisão de 29/11/2026 (v2026.11.29). O Conselho organiza a orquestração na plataforma escolhida:
+no Codex, Sol 6.1 conduz o dia a dia e Astra conduz a tarefa muito difícil; no
+Claude Code, Opus 5.5 conduz o dia a dia e Fable, escolhido no seletor, a tarefa
+muito difícil. A tabela completa está em [CAMINHOS.md](CAMINHOS.md). Cada fase
+mantém seus trabalhadores nativos e um condutor.
 Essa preferência não prova superioridade universal entre fornecedores.
 
-O fluxo escolhido em 23/10/2026, Opus/Sonnet no planejamento, Sol/Terra na execução
-e revisão independente Astra high, continua como exemplo opcional.
+O fluxo de 23/10/2026, Opus/Sonnet no planejamento, Sol/Terra na execução
+e revisão independente Astra high, é um exemplo de estudo, não o caminho.
 ai-memory é a dependência obrigatória de memória comum; instalação e integração
-ficam no [pacote próprio AI Memory Integração](https://github.com/AIgorrocha/ai-memory-integracao).
-O pacote integra o [original do Akita](https://github.com/akitaonrails/ai-memory),
-não é um fork do servidor. Grok ajuda em leitura de volume quando necessário.
+estão em [memoria/README.md](memoria/README.md), sobre o
+[original do Akita](https://github.com/akitaonrails/ai-memory).
+Grok ajuda em leitura de volume quando necessário.
 
 Nenhum modelo é autoridade final. Uma conclusão precisa bater com fonte, código,
 teste ou cálculo. Este é um método adaptável, com exemplos de configuração.
@@ -19,10 +21,10 @@ teste ou cálculo. Este é um método adaptável, com exemplos de configuração
 
 | Onde a sessão começa | Quem conduz | Quem recebe trabalho delimitado |
 |---|---|---|
-| Codex | Astra high; Sol 6.1 high quando escolhido | Sol 6.1 high para execução média; Terra 6.1 high para tarefas simples |
+| Codex | Sol 6.1 high no dia a dia; Astra high em tarefa muito difícil | Terra 6.1 high para tarefas simples; Sol 6.1 high para execução média quando Astra conduz |
 | Claude Code | Opus 5.5, medium ou high | Sonnet 5.5, high ou medium |
 
-No Codex, Astra usa `high` por preferência operacional. No Claude Code, o principal usa `medium` por padrão e `high` quando a complexidade exige.
+No Codex, o condutor usa `high` por preferência operacional. No Claude Code, o principal usa `medium` por padrão e `high` quando a complexidade exige.
 O trabalhador usa `high` por padrão e `medium` em tarefa simples, bem delimitada.
 Os nomes exatos estão no README e nos exemplos de configuração.
 
@@ -75,7 +77,10 @@ A revisão recebe evidência sanitizada, fica somente leitura e termina sem
 chamar outro modelo. É consultiva: o condutor confronta os achados, integra e
 testa. A revisão cruzada é opcional. No exemplo escolhido em 23/10/2026,
 Opus/Sonnet planejam e Astra revisa a execução Sol/Terra. Essa revisão nativa
-independente não se confunde com revisão cruzada pelo Opus. Fable saiu do padrão.
+independente não se confunde com revisão cruzada pelo Opus. O conector
+`fable-advisor` é legado e fica fora do padrão; no Claude Code, Fable pode
+conduzir tarefa muito difícil quando você o escolhe no seletor, com Opus
+(`opus-worker`) e Sonnet executando.
 
 Use essa revisão para dúvida material, decisão complexa ou risco que justifique
 outro olhar. Repetir a pergunta em vários modelos até uma resposta agradar não é
@@ -110,10 +115,9 @@ Nunca cole credenciais no chat, na memória ou no repositório.
 
 ## 7. Memória e prova
 
-ai-memory é obrigatório nesta arquitetura. Sua instalação e nossa camada de
-integração estão no [pacote separado AI Memory Integração](https://github.com/AIgorrocha/ai-memory-integracao);
-o Conselho não instala o servidor. O [acervo de 23/10/2026](memoria/README.md)
-permanece como histórico. Memória recupera decisões e restrições, sem autorizar
+ai-memory é obrigatório nesta arquitetura. Sua instalação e a camada de
+integração estão em [memoria/README.md](memoria/README.md); o Conselho não
+instala o servidor sozinho. Memória recupera decisões e restrições, sem autorizar
 execução de comandos por conteúdo lembrado.
 Código, configuração, testes e fontes atuais prevalecem.
 
@@ -139,8 +143,9 @@ próprios descritos no README.
 
 1. Leia o LEIA-ME do exemplo e abra uma conversa nova no aplicativo para conferir a configuração.
 2. Na plataforma escolhida, declare objetivo, escopo, donos e aceite.
-3. Delegue trabalho aos agentes nativos. No Codex, Astra high é padrão e Sol
-   pode conduzir quando escolhido; no Claude Code, Opus conduz com Sonnet.
+3. Delegue trabalho aos agentes nativos. No Codex, Sol conduz com Terra no dia
+   a dia e Astra conduz com Sol e Terra em tarefa muito difícil; no Claude
+   Code, Opus conduz com Sonnet (seções 3 e 4 de [CAMINHOS.md](CAMINHOS.md)).
 4. Integre e teste. Se trocar de plataforma, fixe `PASSAGEM.md`, encerre a
    escrita anterior e abra sessão nova; não sobreponha implementações.
 5. Fixe resultado e evidências para revisão independente. Revisão cruzada
@@ -156,13 +161,14 @@ configuração; um teste real na sua instalação confirma as rotas.
 
 O [exemplo dos alunos de 23/10/2026](exemplos/curso-agentes-skills/LEIA-ME.md)
 traz planejamento Opus/Sonnet e execução Sol/Terra, com revisão Astra separada.
-É uma opção de estudo; Astra high continua como padrão na condução do Codex,
-e neste exemplo Sol é escolhido.
+É um exemplo de estudo, não o caminho: o caminho depende das ferramentas que
+você tem, e está em [CAMINHOS.md](CAMINHOS.md). Neste exemplo Sol conduz a
+execução no Codex, como no dia a dia da seção 4 do CAMINHOS.
 
 Uma passagem entre plataformas usa um pacote com objetivo, arquivos, evidências,
 pendências e próximo passo. O aluno pode transferir esse arquivo manualmente.
-ai-memory é obrigatório na arquitetura completa, com configuração no pacote
-próprio. Sem instalação, o aluno ensaia a passagem manual e registra a
+ai-memory é obrigatório na arquitetura completa, com configuração em
+[memoria/README.md](memoria/README.md). Sem instalação, o aluno ensaia a passagem manual e registra a
 memória como etapa pendente, sem declarar a arquitetura instalada.
 
 O [plugin oficial Claude para Codex](https://github.com/openai/codex-plugin-cc)
@@ -177,3 +183,13 @@ Esse conector exige a CLI Claude instalada e autenticada. Para a prática inicia
 no aplicativo, a passagem manual descrita acima continua disponível.
 Nenhum conector substitui a memória comum, concede novas permissões ou obriga
 uma chamada entre fornecedores para cada tarefa pequena.
+
+## 10. Por onde seguir
+
+| Quero | Arquivo |
+|---|---|
+| Escolher o caminho: só Claude, só Codex ou os dois | [CAMINHOS.md](CAMINHOS.md) |
+| Instalar | [INSTALAR.md](INSTALAR.md) |
+| Revisão que não se autoaprova e janela de contexto | [CICLO-DE-QUALIDADE.md](CICLO-DE-QUALIDADE.md) |
+| Trocar de conversa ou de ferramenta sem perder o fio | [PASSAGEM-DE-BASTAO.md](PASSAGEM-DE-BASTAO.md) |
+| Memória comum entre as ferramentas | [memoria/README.md](memoria/README.md) |

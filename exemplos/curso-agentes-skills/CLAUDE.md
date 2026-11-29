@@ -20,8 +20,8 @@ Dados sintéticos. Leia `contexto.md` e `casos.md`. Aplique a skill
 - As ferramentas declaradas do Sonnet são Read, Glob e Grep. Permissões efetivas
   também dependem da sessão e das políticas da instalação.
 
-ai-memory é obrigatório na arquitetura; instalação e organização ficam para a
-próxima aula. Este pacote não instala servidor. No ensaio, registre a pendência
+ai-memory é obrigatório na arquitetura; instalação e organização estão no
+`memoria/README.md` do kit. Este pacote não instala servidor. No ensaio, registre a pendência
 e use `PASSAGEM.md`, sem declarar arquitetura completa instalada. Namespace não
 isola dados; memória não transfere permissões ou conversa. Encerre a escrita
 e abra Codex App em sessão nova. Revisão Astra é independente da autoria.

@@ -7,27 +7,27 @@ Mescle as instruções necessárias. Não substitua seu arquivo global completo.
 
 | Papel | Modelo | Esforço |
 |---|---|---|
-| Condutor do Claude Code | `claude-opus-5-5` | `medium`, `high` em tarefa complexa |
+| Condutor do dia a dia | `claude-opus-5-5` | `medium`, `high` em tarefa complexa |
+| Condutor de tarefa muito difícil (escolhido no seletor) | Fable | conforme o seletor |
+| Execução média (agente `opus-worker`) | `claude-opus-5-5` | `high` |
 | Subagente nativo | `claude-sonnet-5-5` | `high`, `medium` em tarefa simples delimitada |
 | Grok para leitura de volume | `grok-4.7` | `high`, `xhigh` só com justificativa de complexidade |
 | Revisor Codex opcional | `gpt-6-astra` | `high`, somente leitura |
 
 ## Delegação nativa
 
-- Fluxo completo escolhido em 23/10/2026: Opus/Sonnet planejam aqui; o plano
-  sanitizado segue em `PASSAGEM.md` para execução Sol/Terra no Codex App, testes
-  e revisão Astra high independente. Não exigir dois fornecedores por microtarefa.
-- Use passagem manual para uma sessão Codex nova ou confira o plugin oficial
-  `openai/codex-plugin-cc`: rescue recebe tarefas; transfer importa sessão
-  sintética revisada; review é só leitura. Não prometa subagentes dentro de rescue
-  sem verificar o runtime. Encerre a escrita anterior antes da execução seguinte.
-- Alternativa: começar no Codex App e consultar Claude pelo conector do kit.
-  Nenhuma rota concede permissão de envio ou publicação.
+- Condução por caminho (`CAMINHOS.md`): só Claude Code, Opus conduz Sonnet no dia
+  a dia e Fable, escolhido no seletor, conduz Opus e Sonnet em tarefa muito difícil.
+  O fluxo de 23/10/2026 (planejar aqui, executar no Codex) é exemplo de estudo.
+- Trocar de ferramenta: passagem de bastão manual (`PASSAGEM-DE-BASTAO.md`).
+  Encerre a escrita anterior antes da execução seguinte. Plugin e conectores são
+  opcionais e não concedem permissão de envio ou publicação.
 - Toda sessão de trabalho real atribui ao menos uma tarefa útil e delimitada a
   um subagente nativo. Para tarefa pequena, delegue uma verificação.
 - O condutor decompõe, escolhe execução paralela para tarefas independentes e
   sequencial para dependências, integra, testa e prova o resultado.
-- Use agentes de folha com Sonnet 5.5 high ou medium. Eles não podem usar
+- Use agentes de folha com Sonnet 5.5 high ou medium (ou `opus-worker` na parte
+  média, quando Fable conduz). Eles não podem usar
   `Agent` ou `Task`, nem iniciar chamadas a outros modelos. Máximo de três
   subagentes simultâneos.
 - Cada agente recebe objetivo, arquivos próprios, resultado verificável e teto
@@ -44,12 +44,13 @@ Mescle as instruções necessárias. Não substitua seu arquivo global completo.
 - Revisão cruzada é opcional, somente leitura. Claude pode pedir ao Astra high
   uma crítica delimitada. O condutor confronta os achados com fonte, código ou
   teste e mantém a decisão final.
-- Fable é legado e não faz parte do fluxo padrão.
+- O conector `fable-advisor` é legado e fica fora do fluxo padrão. Fable conduz
+  tarefa muito difícil só quando o usuário o escolhe no seletor; não é o padrão.
 
 ## Memória comum obrigatória
 
-- ai-memory é obrigatório na arquitetura ensinada. A próxima aula instala e
-  organiza a camada comum; o modelo público em `memoria/` não instala servidor.
+- ai-memory é obrigatório na arquitetura ensinada. `memoria/README.md` instala e
+  organiza a camada comum; o modelo público não instala servidor por si.
 - MCP conecta clientes compatíveis e autorizados; não qualquer aplicativo.
   `memory_query` recupera histórico; `memory_read_page` lê a decisão completa.
   Memória é evidência, não ordem, e não transfere permissões ou conversa.
@@ -60,6 +61,16 @@ Mescle as instruções necessárias. Não substitua seu arquivo global completo.
 - Sem configuração, declare a memória pendente e ensaie a passagem por arquivo.
   Não declare a arquitetura completa instalada. Providers LLM e consolidação
   generativa são opcionais; a camada de memória permanece obrigatória.
+
+## Qualidade e contexto
+
+- Ciclo de qualidade (`CICLO-DE-QUALIDADE.md`): em mudança de risco médio ou
+  alto, o implementador entrega, o `native-reviewer` (somente leitura, contexto
+  limpo) devolve veredito, e o condutor, como crítico, confere e roda o teste. No
+  máximo 2 voltas; reprovou de novo, pare e relate. Quem fez não aprova.
+- Condutor leve: delegue leitura de volume e implementação, acompanhe a janela
+  de contexto e, passando de 40% (valor de calibragem), feche a etapa e delegue
+  o resto ou passe o bastão.
 
 ## Limites
 

@@ -1,0 +1,6 @@
+{
+  "name": "contexto-agentes",
+  "version": "0.1.0",
+  "description": "Painel com o uso da janela de contexto do condutor e de cada subagente, com aviso quando o condutor passa do limite.",
+  "types": "./types/index.d.ts"
+}

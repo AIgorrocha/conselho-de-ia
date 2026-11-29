@@ -11,7 +11,7 @@ obriga dois fornecedores em toda microtarefa. Os prompts abaixo são executados
 na ordem Claude, passagem, Codex e revisão Astra.
 
 ai-memory é a camada obrigatória comum às IAs compatíveis e autorizadas.
-Instalação e organização pessoal/empresarial ficam para a [próxima aula](../../memoria/README.md).
+Instalação e organização pessoal/empresarial estão no [guia de memória](../../memoria/README.md).
 Este pacote não instala servidor. O ensaio atual funciona com passagem manual,
 registrando a memória pendente; isso não comprova a arquitetura completa.
 
@@ -59,8 +59,8 @@ symlink; mantenha ambas alinhadas quando editar o procedimento.
 5. Use apenas os dados sintéticos. Não conecte e-mail, CRM ou contas externas.
    Escolha o modo de permissões da sessão antes da delegação.
 
-No ensaio desta aula não se instala MCP. Na próxima aula, ai-memory será conectado
-e validado separadamente. Se já estiver instalado e autorizado no seu projeto,
+No ensaio desta aula não se instala MCP. O ai-memory é conectado
+e validado separadamente, pelo [guia de memória](../../memoria/README.md). Se já estiver instalado e autorizado no seu projeto,
 consulte apenas o escopo de estudo, sem ampliar acesso ou importar dados reais.
 
 ## Claude Code: primeiro, Opus e Sonnet preparam o plano
@@ -90,7 +90,7 @@ commit, push ou publicação; sem delegação ou chamadas de modelos pelo filho.
 Espere Sonnet, confira cada conclusão nas fontes e salve o plano e a passagem.
 Registre ai-memory como camada obrigatória. Se já estiver configurado e autorizado,
 consulte o escopo de estudo e registre a evidência observada. Caso contrário,
-registre a configuração pendente para a próxima aula. Não finja consulta à memória.
+registre a configuração pendente. Não finja consulta à memória.
 Encerre a escrita. O próximo condutor será Sol high no Codex App.
 Mostre chamada nativa, modelo/esforço efetivos, aplicação da skill e limites.
 ```
@@ -101,8 +101,8 @@ parcial. O teto de cinco minutos deve ser acompanhado. O Opus integra e confere.
 
 ## Codex: Sol conduz, Terra executa, Astra revisa
 
-O padrão pessoal atual do autor é Astra high na condução. Nesta prática, Sol
-6.1 high foi escolhido explicitamente para conduzir um problema delimitado.
+Nesta prática, Sol 6.1 high conduz um problema delimitado, como no dia a dia
+do Codex. Astra high fica para tarefa muito difícil e para a revisão.
 Essa distribuição é uma escolha didática, não prova de superioridade de modelo.
 
 `.codex/config.toml` define Sol high no principal, Terra high como padrão dos
@@ -198,8 +198,8 @@ A prática acima usa os aplicativos e a passagem por arquivo. O adaptador a
 seguir usa a CLI Claude e PowerShell. Seus requisitos se aplicam quando você
 escolhe testar esse conector. Leia a seção inteira antes de executá-lo.
 
-A prática atual ensaia subagentes nativos e passagem manual; a próxima aula
-instala e organiza a memória comum obrigatória via MCP. O kit maior
+A prática atual ensaia subagentes nativos e passagem manual; o
+[guia de memória](../../memoria/README.md) instala e organiza a memória comum obrigatória via MCP. O kit maior
 também oferece um [conector de revisão Claude](../../bin/claude-worker.ps1),
 documentado no [README do kit](../../README.md). Para experimentar esse conector,
 preserve a árvore completa do kit, abra o terminal nesta pasta de exemplo e
@@ -225,8 +225,8 @@ Esse comando é instrução de uso, não registro de execução. A revisão pelo
 consultiva, externa à cadeia nativa Codex, e não substitui a revisão Astra pedida
 nesta trilha. Não há ciclo automático entre revisores.
 
-ai-memory é obrigatório na arquitetura, com instalação e organização na próxima
-aula. Não está instalado neste pacote. Se já possuir servidor autorizado,
+ai-memory é obrigatório na arquitetura, com instalação e organização em
+[memoria/README.md](../../memoria/README.md). Não está instalado neste pacote. Se já possuir servidor autorizado,
 declare workspace/projeto ou scopes corretos e
 use pacote mínimo sanitizado. Os mecanismos têm funções diferentes:
 
