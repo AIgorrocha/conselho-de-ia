@@ -22,8 +22,10 @@ modelo.
 ## Instalar
 
 1. Copie a pasta `contexto-agentes` para `~/.claude/mods/contexto-agentes`.
-2. No arquivo `~/.claude/settings.json`, dentro do bloco `"env"`, acrescente a
-   variável `CLAUDE_CODE_PLUGIN_DIRS` com o caminho completo dessa pasta.
+2. No arquivo `~/.claude/settings.json`, dentro do bloco `"env"`, acrescente
+   o caminho completo dessa pasta a `CLAUDE_CODE_PLUGIN_DIRS` (Claude Code
+   2.1.280 ou mais recente). Preserve os caminhos existentes. Use `;` no
+   Windows e `:` no macOS ou Linux.
 3. Feche e abra o Claude Code.
 4. Numa conversa nova, digite `/contexto`.
 
@@ -38,8 +40,10 @@ cópia do `settings.json` antes de alterar.
 
 ## Desinstalar
 
-Tire a variável `CLAUDE_CODE_PLUGIN_DIRS` do `settings.json` e apague a pasta
-`~/.claude/mods/contexto-agentes`.
+Retire o caminho de `contexto-agentes` de `CLAUDE_CODE_PLUGIN_DIRS` no
+`settings.json` e apague a pasta `~/.claude/mods/contexto-agentes`.
+
+Referência oficial: [diretórios de plugins no Claude Code](https://code.claude.com/docs/en/env-vars).
 
 ## Limites
 

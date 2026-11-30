@@ -61,11 +61,12 @@ aprovação.
    estiver instalada neste computador por outra ferramenta, não instale de
    novo: só conecte o Claude Code a ela.
 5. Painel de contexto: siga mods/README.md.
-6. Compactação automática: confira na documentação oficial se a minha versão
-   tem a chave autoCompactWindow e qual é a janela de contexto do modelo
-   principal que eu uso. Se tiver, coloque autoCompactWindow em
-   ~/.claude/settings.json na metade da janela. Não chute o tamanho da janela;
-   se não conseguir confirmar, deixe como está e me avise.
+6. Compactação automática: confirme a janela do modelo principal. A opção
+   autoCompactWindow em ~/.claude/settings.json aceita 100.000 tokens ou mais,
+   até o tamanho da janela do modelo. Antes de alterar a opção, confira se
+   existe uma configuração específica do modelo que tenha precedência.
+   Use a metade da janela se o valor for confirmado e atingir o mínimo.
+   Caso contrário, mantenha a configuração atual e me avise.
 
 Antes de alterar qualquer coisa: verifique o que já existe no meu computador,
 mostre um plano com cada arquivo que será criado ou alterado, as cópias de
@@ -75,6 +76,8 @@ Se surgir conflito fora do plano, avise antes de seguir. Nunca me peça para
 colar senha, chave ou token na conversa. No fim, me diga em linguagem simples o
 que foi instalado, onde, o que foi testado e o que ficou pendente.
 ```
+
+Referência oficial: [compactação automática no Claude Code](https://code.claude.com/docs/en/settings-reference#autocompactwindow).
 
 ## 4. Pedido de instalação: Codex
 
