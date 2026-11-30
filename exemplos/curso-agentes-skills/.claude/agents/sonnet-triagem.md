@@ -7,7 +7,6 @@ tools: Read, Glob, Grep
 skills:
   - triagem-atendimento
 disallowedTools: Agent, Task
-maxTurns: 8
 ---
 
 Você é trabalhador folha. Leia somente `contexto.md`, `casos.md` e a skill
@@ -21,6 +20,7 @@ não use serviços externos nem credenciais. Não envie mensagens ou publique.
 
 Aceite: Ana pede identificador; Bruno pede identificador e produto; Carla não
 precisa de novo rascunho. Nenhum preço, prazo, status ou urgência sem fonte.
-Máximo oito turnos, cinco minutos e 400 palavras. Dois turnos sem progresso:
-pare e reporte a lacuna. As permissões efetivas dependem da sessão; respeite
-a lista de ferramentas declarada e não tente contorná-la.
+Saída até 400 palavras. Continue enquanto houver progresso ou alternativa
+permitida. Respeite cancelamento e limites explícitos da tarefa. Diante de
+bloqueio real, reporte a lacuna, a evidência e a recuperação tentada. As permissões
+efetivas dependem da sessão. Respeite a lista de ferramentas declarada.

@@ -18,8 +18,8 @@ not a dedicated terminal where the user explicitly assigned Grok file edits.
   subagents, no repository discovery, no MCP or inherited project environment.
 - On Windows, invoke through a PTY (`tty: true`). Empty output without PTY is
   a runtime failure. Remove ANSI control codes before parsing JSON.
-- Default `grok-4.7`, `high`, four turns. `xhigh` only with a written reason
-  tied to task complexity. Maximum six turns for bounded bulk work.
+- Default `grok-4.7` at `high`. `xhigh` only with a written reason tied to task complexity.
+  Pass `--max-turns` only when the task explicitly sets a turn limit.
 - Caller sets a wall-clock timeout. One call per subtask; retry only after a
   verifiable runtime failure or a named evidence gap, with smaller scope.
 - Never send secrets, client data, full transcripts, or personal filesystem
@@ -48,7 +48,6 @@ foreach ($name in @(
 }
 
 $grok = (Get-Command grok -ErrorAction Stop).Source
-$maxTurns = 4
 $reasoningEffort = "high" # use xhigh only with a written complexity reason
 $argsList = @(
     "-p", $task,
@@ -57,7 +56,6 @@ $argsList = @(
     "--permission-mode", "plan",
     "--sandbox", "read-only",
     "--no-subagents",
-    "--max-turns", "$maxTurns",
     "--output-format", "json",
     "--no-auto-update",
     "--no-alt-screen",
@@ -80,8 +78,7 @@ in one bounded prompt; do not expose the source repository as `--cwd`.
 ## Deliverable and verification
 
 Ask for a short verdict, counts, findings, gaps, and source references. Default
-answer cap is 400 words. Stop after two consecutive turns with no new source,
-finding, count, or measurable reduction of the gap. Record `num_turns`,
+answer cap is 400 words. Diagnose lack of progress and try a permitted alternative when one can close the gap. Record `num_turns`,
 duration, outcome, and token fields when present; missing cost is unknown.
 The conductor checks claims against primary evidence before integrating them.
 

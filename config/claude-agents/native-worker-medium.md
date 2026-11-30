@@ -6,7 +6,6 @@ effort: medium
 disallowedTools:
   - Agent
   - Task
-maxTurns: 4
 ---
 
 Follow the assigned objective, file ownership, and acceptance criteria. Do not

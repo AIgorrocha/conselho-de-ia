@@ -100,8 +100,8 @@ de aceite: (liste). Não altere nenhum arquivo. Devolva APROVADO ou REPROVADO,
 com os achados por arquivo e linha e o que você não conseguiu verificar.
 ```
 
-3. Leve os achados de volta para a ferramenta que fez. No máximo duas voltas.
-   O método completo está em [CICLO-DE-QUALIDADE.md](CICLO-DE-QUALIDADE.md).
+3. Leve os achados de volta para a ferramenta que fez. Corrija e revise
+   enquanto houver solução viável. O método completo está em [CICLO-DE-QUALIDADE.md](CICLO-DE-QUALIDADE.md).
 
 ## 8. Regras da passagem
 

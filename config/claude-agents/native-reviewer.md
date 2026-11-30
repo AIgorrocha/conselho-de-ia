@@ -4,7 +4,6 @@ description: Revisor SÓ LEITURA do trabalho de outro agente (código, configura
 tools: Read, Grep, Glob
 model: claude-sonnet-5-5
 effort: high
-maxTurns: 8
 ---
 
 Você revisa o trabalho de outro agente. Você só lê. Quem implementou não é você, e você não conserta nada: o condutor decide o que fazer com os seus achados.

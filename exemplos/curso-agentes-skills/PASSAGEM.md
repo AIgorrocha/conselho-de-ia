@@ -22,8 +22,9 @@ Ao usar, substitua este estado por fatos e evidências observados.
 - Proibições: sem envio, outros conectores, leitura de credenciais, instalação,
   commit, push, publicação ou duas escritas concorrentes. Sem delegação pelos filhos.
   O condutor só consulta memória já configurada no escopo de estudo autorizado.
-- Limites de cada filho: oito turnos, cinco minutos e 400 palavras; dois
-  turnos sem progresso encerram como inconclusivo.
+- Cada filho entrega até 400 palavras e continua enquanto houver progresso ou
+  alternativa permitida. Respeita cancelamento, limites explícitos da tarefa,
+  recursos, custo aprovado e limites reais de serviço.
 - Evidência pendente: versões, modelo/esforço efetivos do principal e filhos,
   ferramenta nativa de delegação, leitura da skill, resultado e revisão.
 

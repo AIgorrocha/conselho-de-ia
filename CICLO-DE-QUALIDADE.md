@@ -20,12 +20,14 @@ Regras do ciclo:
   Sem critério escrito, ele revisa só contra o objetivo declarado e avisa.
 - Cada achado traz arquivo, linha e o trecho literal. Sem trecho, não é achado.
 - Critério que só um teste confirma entra como "não verificado", nunca como aprovado.
-- Reprovou: os achados voltam para correção. No máximo 2 voltas. Reprovou de
-  novo: o condutor para e relata ao humano.
+- Achados reprovados voltam para correção e nova revisão enquanto houver
+  progresso ou alternativa permitida dentro do escopo autorizado.
 - O revisor nunca corrige e nunca dá o aceite final. Um revisor que conserta
   passa a defender o próprio conserto.
-- O ciclo não é loop autônomo. Loop sem teto de ciclos, de tempo e de custo não
-  começa.
+- Respeite cancelamento, limites explícitos da tarefa, recursos, custo
+  financeiro aprovado e limites reais de serviço. Repetição improdutiva exige
+  diagnóstico e mudança de abordagem. Bloqueio real exige evidência e relato
+  da recuperação tentada.
 
 Agentes do kit para o papel de revisor:
 
@@ -43,7 +45,9 @@ Antes de me dizer que está pronto, passe esta mudança pelo ciclo de qualidade:
 1. Escreva os critérios de aceite numerados.
 2. Entregue os arquivos alterados e os critérios ao revisor somente leitura.
 3. Se o veredito for REPROVADO, corrija os achados e peça nova revisão.
-   No máximo 2 voltas. Reprovou de novo: pare e me mostre os achados.
+   Continue enquanto houver progresso ou alternativa permitida no escopo
+   autorizado. Respeite os limites explícitos da tarefa e os limites reais.
+   Em bloqueio real, mostre a evidência e a recuperação tentada.
 4. Com veredito APROVADO, rode você mesmo o teste e me mostre a saída.
 Mostre o veredito de cada rodada, não só o final.
 ```
@@ -56,8 +60,9 @@ e implementação: quem enche a janela é o subagente, que devolve só o resumo.
 
 - Acompanhe o uso da janela do condutor. O limite de 40% usado aqui é um valor
   de calibragem, não uma lei: o ponto certo varia por modelo.
-- Passou do limite: feche a etapa, registre o estado e o próximo passo na
-  memória e delegue o resto, ou abra conversa nova com a passagem de bastão.
+- Ao atingir esse ponto, preserve o estado e use compactação ou delegação
+  compatível com a plataforma para continuar o escopo autorizado. Registre
+  passagem de bastão quando a continuidade exigir outra conversa.
 - No Claude Code, a compactação automática pode ficar na metade da janela do
   modelo (chave `autoCompactWindow` em `~/.claude/settings.json`).
 - Delegar poupa a janela do condutor, não o limite de uso da assinatura. Dez
@@ -67,9 +72,9 @@ e implementação: quem enche a janela é o subagente, que devolve só o resumo.
 
 ```text
 Quanto da janela de contexto esta conversa já usou? Se você não tiver o
-número exato, diga que é estimativa. Se passou de 40%, feche a etapa atual,
-registre na memória o estado e o próximo passo, e me diga se vale continuar
-aqui delegando o resto ou abrir conversa nova.
+número exato, diga que é estimativa. Se passou de 40%, preserve o estado e use
+compactação ou delegação compatível para continuar o escopo autorizado.
+Registre passagem de bastão se uma limitação real exigir outra conversa.
 ```
 
 ## Limites

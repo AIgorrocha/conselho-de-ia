@@ -31,7 +31,6 @@ set "ANTHROPIC_BASE_URL="
   --model claude-fable-5-1 ^
   --effort %EFFORT% ^
   --permission-mode dontAsk ^
-  --max-turns 4 ^
   --tools Read,Glob,Grep ^
   --allowed-tools Read Glob Grep ^
   --disallowed-tools Edit Write NotebookEdit Bash PowerShell WebFetch WebSearch Task Agent Skill ^

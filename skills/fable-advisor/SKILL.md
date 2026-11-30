@@ -27,10 +27,8 @@ native Claude executable under the user's `.local/bin` directory. It disables
 hooks, MCP discovery, browser, session persistence, edits, shell and agent
 tools, and clears Anthropic API overrides for the child invocation.
 
-The historical model ID is `claude-fable-5-1`, effort high, four requested
-turns. This route is not part of the current runtime smoke tests. The caller
-must impose its own wall-clock cap before use; the wrapper's turn limit is
-not a hard time or spending limit. Do not send secrets or client data.
+The historical model ID is `claude-fable-5-1`, effort high. This route is not part of the current runtime smoke tests.
+The caller must impose a wall-clock timeout before use. Do not send secrets or client data.
 
 Return evidence, uncertainty and a verdict in at most 400 words. The native
 conductor verifies the claims against source and tests. The legacy model

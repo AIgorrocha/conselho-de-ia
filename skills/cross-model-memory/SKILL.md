@@ -46,8 +46,8 @@ through the existing connector is an alternative.
   hard task only when the user picks it in the model selector, with Opus
   (`opus-worker` agent) and Sonnet executing. It is not the daily default.
 - Quality cycle (CICLO-DE-QUALIDADE.md): for medium or high risk, a read-only
-  reviewer in clean context checks the implementer's work; at most two rounds;
-  whoever wrote it never approves it.
+  reviewer in clean context checks the implementer's work; correct findings and review again while a viable fix remains.
+  Whoever wrote it never approves it.
 
 ## Memory and evidence
 
@@ -76,9 +76,11 @@ Check availability and runtime; do not assume rescue enables native leaf chains.
 Use sanitized PASSAGEM.md and a new Codex App session as the manual fallback.
 The plugin is not the memory connection. Never import private transcripts.
 
-Each delegated task names objective, evidence, allowed scope, owner, expected
-output, size limit, timeout or turn cap, uncertainty rule, and stopping
-condition. Claude external calls default to four turns, max eight for one
-coherent bounded package and use a real caller timeout. Grok defaults to four,
-max six for measurable bulk work. No loops; two attempts without progress
-stop as inconclusive. No model is final authority.
+Each delegated task names an objective, evidence, allowed scope, owner, expected
+output, and completion condition. Continue while there is progress, a permitted
+alternative, or a real external state to monitor. Respect explicit task limits,
+provider quotas, resource limits, approved spending, and cancellation. Do not
+impose turn, token, or cycle caps by default. External processes retain their
+wall-clock timeouts. Diagnose a failed path and report the evidence if blocked.
+No loops between models. Recurring or scheduled runs require user authorization.
+No model is final authority.

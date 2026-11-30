@@ -86,21 +86,24 @@ Use essa revisão para dúvida material, decisão complexa ou risco que justifiq
 outro olhar. Repetir a pergunta em vários modelos até uma resposta agradar não é
 validação.
 
-## 5. Limites que encerram a chamada
+## 5. Continuidade e limites reais
 
-Defina o resultado observável antes de delegar. Saída sem conclusão, interrompida
-ou cortada pelo teto permanece inconclusiva.
+Defina o resultado observável antes de delegar. Continue no escopo autorizado
+enquanto houver progresso ou alternativa permitida, sem novo pedido de
+autorização por contagem de turnos, ciclos ou tokens. Preserve limites
+explícitos escolhidos para a tarefa.
 
-- Claude externo: quatro turnos por padrão, até oito em pacote coerente definido.
-- Grok: quatro turnos por padrão, até seis em volume delimitado.
-- Quem chama também impõe limite de tempo. O conector Claude usa 180 segundos
-  por padrão e encerra o próprio processo com código 124 ao exceder.
-- Dois turnos seguidos sem progresso encerram como inconclusivo.
-- Sem retorno recursivo entre modelos e sem loop autônomo.
+- Respeite cancelamento, permissões, recursos, custo financeiro aprovado e
+  limites reais de serviço.
+- O conector Claude usa timeout de 180 segundos por padrão e encerra o próprio
+  processo com código 124 ao exceder. Uma saída interrompida é inconclusiva.
+- Diante de repetição improdutiva, diagnostique a causa e mude a abordagem.
+  Relate bloqueio real com evidência, recuperação tentada e dependência externa.
+- Folhas e revisores continuam sem delegação recursiva. Execução persistente ou
+  reagendada depende de autorização específica.
 
-O contador solicitado ao CLI pode diferir dos turnos reportados. Confira tempo,
-saída, ferramentas negadas e uso reportado. Uma tentativa nova, quando
-justificável, ataca uma lacuna específica; não repete uma busca ampla.
+Confira tempo, saída, ferramentas negadas e uso reportado. Uma tentativa nova
+ataca uma lacuna específica e usa uma alternativa viável dentro da autorização.
 
 ## 6. O humano define objetivo e risco
 
@@ -178,7 +181,7 @@ Sol/Terra dentro de rescue. O exemplo de passagem de 23/10/2026 abre o Codex App
 pacote sanitizado. Transfer só deve importar sessão sintética revisada.
 
 Alternativa avançada pelo terminal: iniciar no Codex App e consultar Claude por
-`bin/claude-worker.ps1`, com pacote, quatro turnos e 180 segundos por padrão.
+`bin/claude-worker.ps1`, com pacote e timeout de 180 segundos por padrão.
 Esse conector exige a CLI Claude instalada e autenticada. Para a prática inicial
 no aplicativo, a passagem manual descrita acima continua disponível.
 Nenhum conector substitui a memória comum, concede novas permissões ou obriga

@@ -4,7 +4,7 @@ param(
     [Parameter(Mandatory)][string]$TaskFile,
     [Parameter(Mandatory)][string]$Workspace,
     [switch]$Write,
-    [ValidateRange(1, 8)][int]$MaxTurns = 4,
+    [ValidateRange(1, 2147483647)][int]$MaxTurns,
     [ValidateRange(1, 1800)][int]$TimeoutSeconds = 180,
     [ValidateSet('claude-sonnet-5-5', 'claude-opus-5-5')][string]$Model = 'claude-sonnet-5-5',
     [ValidateSet('medium', 'high')][string]$Effort = 'high',
@@ -13,6 +13,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$turnLimit = if ($PSBoundParameters.ContainsKey('MaxTurns')) { $MaxTurns }
 $taskPath = Resolve-Path -LiteralPath $TaskFile -ErrorAction SilentlyContinue
 $workspacePath = Resolve-Path -LiteralPath $Workspace -ErrorAction SilentlyContinue
 if (-not $taskPath -or -not (Test-Path -LiteralPath $taskPath -PathType Leaf)) {
@@ -73,7 +74,7 @@ if ($DryRun) {
         model = $Model; effort = $Effort; workspace = $Workspace
         claudeExecutable = $claudeExe
         tools = $tools; permissionMode = $permissionMode
-        maxTurns = $MaxTurns; timeoutSeconds = $TimeoutSeconds
+        maxTurns = $turnLimit; timeoutSeconds = $TimeoutSeconds
         write = [bool]$Write
     } | ConvertTo-Json
     exit 0
@@ -109,12 +110,14 @@ try {
     $argsList = @(
         '--restricted', '--strict-mcp-config', '--mcp-config', $mcpConfig,
         '--no-chrome', '--no-session-persistence', '--settings', $settingsJson,
-        '--max-turns', "$MaxTurns", '--output-format', 'json',
+        '--output-format', 'json',
         '--model', $Model, '--effort', $Effort,
         '--tools', ($tools -join ','), '--allowedTools', ($tools -join ','),
         '--disallowedTools', 'Bash,PowerShell,WebFetch,WebSearch,Task,Agent,Skill,NotebookEdit',
-        '--permission-mode', $permissionMode, '-p'
+        '--permission-mode', $permissionMode
     )
+    if ($null -ne $turnLimit) { $argsList += @('--max-turns', "$turnLimit") }
+    $argsList += '-p'
     $OutputEncoding = $utf8NoBom
     [Console]::OutputEncoding = $utf8NoBom
     foreach ($name in $envNames) { [Environment]::SetEnvironmentVariable($name, $null, 'Process') }

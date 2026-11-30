@@ -15,7 +15,9 @@ Proibidos envio, instalação, commit e publicação. A revisão Astra é nativa
 não confundir com revisão cruzada opcional pelo Opus.
 Aceite: sem data, status, política, urgência ou envio inventados; Ana pede pedido;
 Bruno pede pedido e produto; Carla não recebe novo rascunho.
-Máximo oito turnos, cinco minutos e 400 palavras. Dois turnos sem progresso:
-pare e declare inconclusivo. Sua saída é parecer com evidências e limites.
+Saída até 400 palavras. Continue enquanto houver progresso ou alternativa
+permitida. Respeite cancelamento e limites explícitos da tarefa. Diante de
+bloqueio real, declare inconclusivo com evidência e recuperação tentada.
+Sua saída é parecer com evidências e limites.
 Permissões são herdadas. Leitura aqui é instrução comportamental, não sandbox.
 """

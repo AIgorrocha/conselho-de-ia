@@ -11,8 +11,10 @@ Você não está sozinho: preserve edições alheias. Não delegue nem chame mod
 Não use rede, conectores, credenciais, envio, instalação, commit ou publicação.
 Separe fatos, lacunas e sugestões. Cite arquivo e seção por caso. Não invente
 prazo, preço, status, política ou urgência. Carla não precisa de novo rascunho.
-Máximo oito turnos, cinco minutos e 400 palavras. Dois turnos sem progresso:
-pare e declare a lacuna. O aceite exige os três casos e nenhuma promessa sem fonte.
+Saída até 400 palavras. Continue enquanto houver progresso ou alternativa
+permitida. Respeite cancelamento e limites explícitos da tarefa. Diante de
+bloqueio real, declare a lacuna com evidência e recuperação tentada.
+O aceite exige os três casos e nenhuma promessa sem fonte.
 Permissões são herdadas da sessão principal. Esta instrução de leitura é
 comportamental, não cria sandbox separado nem reduz permissões técnicas.
 """

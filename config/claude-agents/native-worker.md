@@ -6,7 +6,6 @@ effort: high
 disallowedTools:
   - Agent
   - Task
-maxTurns: 8
 ---
 
 You are a leaf worker. Follow the assigned objective, file ownership, and

@@ -27,7 +27,8 @@ process. A native Claude Code session should use its native subagents instead.
 - Claude is a leaf worker. No recursive agents or model calls. The caller
   retains integration and final verification.
 - Each run has a real process timeout. Default is 180 seconds, adjustable from
-  1 to 1800. Max turns defaults to four and is capped at eight. The timeout
+  1 to 1800. Pass a positive integer to `-MaxTurns` only for an explicit
+  task limit. By default the wrapper omits the CLI turn-count flag. The timeout
   takes precedence and returns process exit code 124.
 
 ## Example
@@ -42,7 +43,6 @@ powershell -NoProfile -File .\claude-worker.ps1 `
   -Workspace .\work `
   -Model claude-sonnet-5-5 `
   -Effort high `
-  -MaxTurns 4 `
   -TimeoutSeconds 180
 ```
 

@@ -30,8 +30,7 @@ Mescle as instruções necessárias. Não substitua seu arquivo global completo.
   média, quando Fable conduz). Eles não podem usar
   `Agent` ou `Task`, nem iniciar chamadas a outros modelos. Máximo de três
   subagentes simultâneos.
-- Cada agente recebe objetivo, arquivos próprios, resultado verificável e teto
-  de tempo ou turnos. Um arquivo editável tem um único dono.
+- Cada agente recebe objetivo, arquivos próprios, resultado verificável. Um arquivo editável tem um único dono.
 - Delegação é política de instrução, não execução automática em background.
   Configuração nova vale em sessões novas; sessão aberta mantém seu modelo.
 
@@ -66,21 +65,16 @@ Mescle as instruções necessárias. Não substitua seu arquivo global completo.
 
 - Ciclo de qualidade (`CICLO-DE-QUALIDADE.md`): em mudança de risco médio ou
   alto, o implementador entrega, o `native-reviewer` (somente leitura, contexto
-  limpo) devolve veredito, e o condutor, como crítico, confere e roda o teste. No
-  máximo 2 voltas; reprovou de novo, pare e relate. Quem fez não aprova.
+  limpo) devolve veredito, e o condutor, como crítico, confere e roda o teste. Corrija os achados e peça nova revisão enquanto houver solução viável. Se houver bloqueio, relate a evidência e o que falta. Quem fez não aprova.
 - Condutor leve: delegue leitura de volume e implementação, acompanhe a janela
-  de contexto e, passando de 40% (valor de calibragem), feche a etapa e delegue
-  o resto ou passe o bastão.
+  de contexto e, passando de 40% (valor de calibragem), preserve o estado,
+  compacte ou delegue e prossiga.
 
-## Limites
+## Continuidade e limites
 
-- Claude: quatro turnos por padrão e máximo oito em pacote delimitado. Use o
-  adaptador opcional `skills/claude-worker/SKILL.md` para leitura ou escrita
-  autorizada com limite real de tempo, padrão de 180 segundos.
-- Grok: quatro turnos por padrão, máximo seis para volume com universo e
-  resultado mensuráveis. Uma chamada por subtarefa; nova chamada só após falha
-  verificável ou lacuna objetiva e com escopo reduzido.
-- Sem loop, `max` ou `ultra` por padrão. Duas tentativas sem progresso encerram
-  como inconclusivas. Nenhum modelo é autoridade final.
+- Continue o escopo autorizado enquanto houver progresso, alternativa permitida ou estado externo real a acompanhar. Respeite cancelamento, limites explícitos da tarefa, cotas do serviço, recursos e orçamento aprovado. Adote limites de turnos, ciclos ou tokens somente quando pedidos na tarefa ou impostos pelo executor.
+- Use o prazo real do processo nas chamadas externas. Após falha verificável ou lacuna objetiva, diagnostique e tente uma alternativa permitida que avance. Sem caminho viável, relate o bloqueio.
+- Delegação recursiva e recorrência sem autorização são vedadas. Reserve
+  os esforços `max` e `ultra` para escolha explícita. Nenhum modelo é autoridade final.
 - Ação irreversível, pública, financeira, jurídica, destrutiva ou de identidade
   exige autorização humana explícita. Envie somente contexto necessário.

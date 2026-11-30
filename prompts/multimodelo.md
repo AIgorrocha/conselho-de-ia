@@ -24,27 +24,25 @@ permissões.
    simples. Até três filhos simultâneos, um dono por arquivo. Paralelo se
    independente, sequência se houver dependência. Folhas não redelegam.
    Condutor leve: delegue leitura de volume e implementação e acompanhe a
-   janela de contexto; passando de 40% (valor de calibragem), feche a etapa.
+   janela de contexto; passando de 40% (valor de calibragem), preserve o estado, compacte ou delegue e prossiga.
 4. Use Grok 4.7 high para volume quando necessário, via perfil isolado e
-   somente leitura, PTY no Windows, quatro turnos por padrão e até seis em
-   volume delimitado. Defina também teto de tempo. xhigh exige justificativa.
+   somente leitura, PTY no Windows e prazo real do processo. xhigh exige justificativa.
 5. Integre e teste localmente. Em risco médio ou alto, aplique o ciclo de
    qualidade (`CICLO-DE-QUALIDADE.md`): revisor somente leitura em contexto
-   limpo, no máximo 2 voltas, quem fez não aprova. Fixe a versão e peça revisão
+   limpo. Corrija e revise enquanto houver solução viável. Quem fez não aprova. Fixe a versão e peça revisão
    final independente a Astra high, em contexto novo, sem redelegação ou escrita
    pelo revisor.
    Confronte cada entrega com fontes, código,
-   dados ou cálculo. Saída sem veredito ou cortada pelo teto é inconclusiva.
+   dados ou cálculo. Saída sem veredito ou interrompida pelo executor é inconclusiva.
 6. Se necessário, peça uma revisão cruzada somente leitura: Codex consulta
    Opus 5.5 high; Claude consulta Astra high. O revisor não redelega.
-   Claude externo usa quatro turnos por padrão, até oito em pacote coerente,
-   com timeout padrão de 180 segundos no conector. Quem conduz testa e integra.
+   Claude externo usa timeout de processo de 180 segundos por padrão. Quem conduz testa e integra.
 7. Relate resultado, verificações e limitações. Registre decisão durável ou
    handoff apenas no sistema de memória configurado e dentro da autorização.
    Preserve links e histórico de contradições. Credenciais não entram no pacote.
 
 Alternativa: iniciar no Codex App e consultar Claude pelo conector do kit,
-com quatro turnos e 180 segundos por padrão. O plugin oficial Claude para Codex
+com timeout de processo de 180 segundos por padrão. O plugin oficial Claude para Codex
 oferece rescue para tarefas e transfer para importar sessão sintética revisada;
 review é leitura. Confirme disponibilidade e runtime, sem presumir cadeia de
 subagentes no rescue. PASSAGEM.md é o fallback manual. Nenhuma rota instala
@@ -52,7 +50,7 @@ memória. MCP conecta clientes compatíveis autorizados; namespace não isola da
 memory_query busca histórico, memory_read_page lê decisões; memory_message_send
 só envia a outro projeto mediante autorização humana explícita.
 
-Dois turnos sem progresso encerram como inconclusivo. Ações públicas,
+Continue o escopo autorizado enquanto houver progresso, alternativa permitida ou estado externo real a acompanhar. Respeite cancelamento, limites explícitos da tarefa, cotas do serviço, recursos e orçamento aprovado. Adote limites de turnos, ciclos ou tokens somente quando pedidos na tarefa ou impostos pelo executor. Ações públicas,
 financeiras, destrutivas, jurídicas, de identidade ou irreversíveis exigem
 autorização explícita. O conector `fable-advisor` é legado e fica fora do fluxo
 padrão; no Claude Code, Fable pode conduzir tarefa muito difícil quando você o

@@ -14,8 +14,7 @@ Trecho genérico para as regras globais do Grok CLI.
   No Windows, a chamada do Codex exige PTY (`tty: true`).
 - Use somente a sessão OAuth de assinatura já autenticada. Nunca crie, copie,
   imprima ou use uma chave de API paga como fallback.
-- Limite padrão de quatro turnos, máximo seis para volume delimitado com
-  universo e resultado mensuráveis. Duas tentativas sem progresso encerram
-  como inconclusivas.
+- Limite de turnos só quando explícito na tarefa. Defina o universo e o
+  resultado mensurável, preserve o prazo real e diagnostique falhas.
 - Não faça commit, push, deploy, publicação, envio, acesso a credenciais ou
   ação destrutiva sem autorização humana explícita.

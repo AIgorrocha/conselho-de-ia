@@ -71,8 +71,8 @@ Pedido pronto:
 ```text
 Conduza esta tarefa no método do Conselho: plano curto com critério de aceite,
 no máximo três subagentes com dono por arquivo (native-worker para o que for
-médio, native-worker-medium para o simples), revisão pelo native-reviewer com
-no máximo duas voltas e, no fim, rode a verificação e me mostre a saída.
+médio, native-worker-medium para o simples), revisão pelo native-reviewer.
+Corrija e revise enquanto houver solução viável. Rode a verificação e mostre a saída.
 Tarefa: (descreva aqui).
 ```
 
@@ -104,8 +104,8 @@ Pedido pronto:
 ```text
 Conduza esta tarefa no método do Conselho: plano curto com critério de aceite,
 no máximo três subagentes com dono por arquivo (sol_worker para o que for
-médio, terra-worker para o simples), revisão independente em contexto novo com
-no máximo duas voltas e, no fim, rode a verificação e me mostre a saída.
+médio, terra-worker para o simples), revisão independente em contexto novo.
+Corrija e revise enquanto houver solução viável. Rode a verificação e mostre a saída.
 Tarefa: (descreva aqui).
 ```
 

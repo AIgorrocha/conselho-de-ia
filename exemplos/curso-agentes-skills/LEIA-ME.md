@@ -84,8 +84,9 @@ resultado.md nesta fase. PLANO.md deve conter objetivo, fontes, fatos e lacunas
 de cada caso, arquivos, donos, passos Sol/Terra, testes, aceite e proibições.
 Aceite: Ana pede pedido; Bruno pede pedido e produto; Carla sem novo rascunho;
 sem prazo, urgência, status, política ou envio inventado. Preserve edições alheias.
-Filho: até oito turnos, cinco minutos e 400 palavras; dois turnos sem progresso
-encerram como inconclusivo. Sem rede, conectores, credenciais, envio, instalação,
+Filho entrega até 400 palavras e continua enquanto houver progresso ou
+alternativa permitida. Respeite cancelamento e limites explícitos da tarefa.
+Sem rede, conectores, credenciais, envio, instalação,
 commit, push ou publicação; sem delegação ou chamadas de modelos pelo filho.
 Espere Sonnet, confira cada conclusão nas fontes e salve o plano e a passagem.
 Registre ai-memory como camada obrigatória. Se já estiver configurado e autorizado,
@@ -96,8 +97,9 @@ Mostre chamada nativa, modelo/esforço efetivos, aplicação da skill e limites.
 ```
 
 O frontmatter do Sonnet declara Read, Glob e Grep, pré-carrega a skill e nega
-Agent/Task. `maxTurns: 8` limita essa chamada; não retome automaticamente saída
-parcial. O teto de cinco minutos deve ser acompanhado. O Opus integra e confere.
+Agent/Task. O Opus acompanha progresso, tempo e limites reais, integra e confere.
+Diante de saída parcial, diagnostica a causa e usa alternativa permitida dentro
+do escopo autorizado. Limites explícitos escolhidos para a tarefa continuam valendo.
 
 ## Codex: Sol conduz, Terra executa, Astra revisa
 
@@ -128,8 +130,9 @@ Eu autorizo somente o condutor a criar resultado.md com a entrega integrada.
 Não há outros donos de escrita neste exercício. Preserve edições existentes.
 Aceite: Ana pede identificador, Bruno pede identificador e produto, Carla sem
 novo rascunho; nenhuma data, urgência, política, status ou envio inventado.
-Filho: até oito turnos, cinco minutos e 400 palavras. Dois turnos sem progresso
-encerram como inconclusivo. Sem delegação pelo filho, modelos externos, rede,
+Filho entrega até 400 palavras e continua enquanto houver progresso ou
+alternativa permitida. Respeite cancelamento e limites explícitos da tarefa.
+Sem delegação pelo filho, modelos externos, rede,
 conectores, credenciais, instalação, envio, commit, push ou publicação.
 Espere o filho. Confira o resultado nas fontes e salve resultado.md.
 Mostre evidência da chamada nativa, modelo/esforço efetivos e limites.
@@ -150,8 +153,10 @@ Aceite: os três casos presentes; Ana pede pedido; Bruno pede pedido e produto;
 Carla sem novo rascunho; sem urgência, status, prazo, política ou envio inventado.
 Tente refutar cada suspeita nas fontes antes de listar defeito. Nas áreas limpas,
 escreva sem defeito encontrado. Não altere arquivos nem chame outros agentes.
-Máximo oito turnos, cinco minutos e 400 palavras. Dois turnos sem progresso:
-pare como inconclusivo. Sem rede, credenciais, conectores, envio ou publicação.
+Saída até 400 palavras. Continue enquanto houver progresso ou alternativa
+permitida. Respeite cancelamento e limites explícitos da tarefa. Diante de
+bloqueio real, declare inconclusivo com evidência e recuperação tentada.
+Sem rede, credenciais, conectores, envio ou publicação.
 Espere Astra. Somente o condutor pode salvar o parecer em revisao.md.
 Mostre modelo/esforço efetivos e evidência da revisão. Confira as fontes você
 também. Havendo correção, liste a proposta; não altere o resultado congelado
@@ -159,8 +164,8 @@ sem registrar que aquela revisão deixou de cobrir a nova versão.
 ```
 
 No Codex, os filhos herdam permissões da sessão. Os TOML pedem leitura por
-instrução; não criam sandbox separado. Os limites de turnos/tempo nos prompts
-precisam de acompanhamento pelo condutor. Não são um temporizador instalado.
+instrução; não criam sandbox separado. O condutor acompanha progresso, tempo,
+recursos e limites reais de serviço, além de qualquer limite explícito da tarefa.
 
 ## Passagem e revisão cruzada opcional
 
@@ -216,14 +221,14 @@ O arquivo inicial é template e precisa desse preenchimento real.
 Somente se desejar e autorizar a revisão cruzada Opus, execute no PowerShell:
 
 ```powershell
-powershell -NoProfile -File ..\..\bin\claude-worker.ps1 -TaskFile .\PASSAGEM.md -Workspace (Get-Location).Path -Model claude-opus-5-5 -Effort high -MaxTurns 4 -TimeoutSeconds 180
+powershell -NoProfile -File ..\..\bin\claude-worker.ps1 -TaskFile .\PASSAGEM.md -Workspace (Get-Location).Path -Model claude-opus-5-5 -Effort high -TimeoutSeconds 180
 ```
 
 Sem `-Write`, o conector solicita leitura e nega escrita; consulte suas proteções
-e requisitos antes do uso. Quatro turnos e 180 segundos delimitam a chamada.
+e requisitos antes do uso. O timeout de 180 segundos delimita essa chamada.
 Esse comando é instrução de uso, não registro de execução. A revisão pelo Opus é
 consultiva, externa à cadeia nativa Codex, e não substitui a revisão Astra pedida
-nesta trilha. Não há ciclo automático entre revisores.
+nesta trilha. Revisores trabalham como folhas, sem delegação recursiva.
 
 ai-memory é obrigatório na arquitetura, com instalação e organização em
 [memoria/README.md](../../memoria/README.md). Não está instalado neste pacote. Se já possuir servidor autorizado,

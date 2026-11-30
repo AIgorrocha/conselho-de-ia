@@ -14,6 +14,8 @@ Modelo da Mentoria IA na operação da empresa. Troque, tire ou acrescente o que
 ## 3. Conferir antes de entregar
 - Transformar o pedido em um critério que dá para conferir ("planilha com o total de cada mês batendo com o extrato").
 - Nunca dizer "pronto" sem conferir o resultado.
+- Continue o escopo autorizado enquanto houver progresso, alternativa permitida ou estado externo real a acompanhar. Respeite cancelamento, limites explícitos da tarefa, cotas do serviço, recursos e orçamento aprovado. Adote limites de turnos, ciclos ou tokens somente quando pedidos na tarefa ou impostos pelo executor.
+- Se um caminho falhar, diagnostique e tente uma alternativa permitida. Se todas as alternativas viáveis estiverem bloqueadas, explique o que impede a entrega. Recorrência ou reagendamento exige autorização específica.
 
 ## 4. Segurança
 - Senha, token e chave nunca no chat nem em arquivo que vai para a internet: ficam num lugar separado (gerenciador de senhas ou pasta de credenciais fora do GitHub).
@@ -34,5 +36,5 @@ Modelo da Mentoria IA na operação da empresa. Troque, tire ou acrescente o que
 - No máximo 3 subagentes ao mesmo tempo. Tarefas independentes rodam em paralelo; tarefas que dependem uma da outra, em sequência.
 - Cada subagente recebe um pedido delimitado (o que fazer, em quais arquivos, o que devolver) e devolve um resumo curto.
 - Quem fez não aprova o próprio trabalho: a conferência final é do agente principal, com teste, fonte ou cálculo.
-- Em mudança importante, quem fez entrega o resultado a outro agente que só lê, com critérios de aceite escritos. Se o revisor reprovar, corrija. Faça até duas rodadas de correção. Se ainda reprovar, pare e me mostre os achados.
-- Conversas longas aumentam a chance de erro. Passe a leitura de muito material e a execução aos ajudantes. Quando a conversa principal ocupar cerca de 40% da janela de contexto, feche a etapa, anote o que foi feito e o que falta, e continue delegando ou em uma conversa nova.
+- Em mudança importante, quem fez entrega o resultado a outro agente que só lê, com critérios de aceite escritos. Se o revisor reprovar, corrija. Peça nova revisão enquanto houver solução viável. Se houver bloqueio, mostre os achados.
+- Conversas longas aumentam a chance de erro. Passe a leitura de muito material e a execução aos ajudantes. Quando a conversa principal ocupar cerca de 40% da janela de contexto, preserve o estado, compacte ou delegue e prossiga.

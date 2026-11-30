@@ -20,9 +20,11 @@ log de agente. O executor e o revisor devem trabalhar sem consultar o gabarito.
 7. Comparar a saída com este gabarito e registrar diferenças reais. Revisão cruzada
    Opus é opcional, distinta da revisão nativa Astra; não é necessária à prática.
 
-Cada filho tem oito turnos, cinco minutos e 400 palavras. O condutor acompanha
-tempo e turnos, encerra após dois turnos sem progresso e registra inconclusivo
-se faltar resultado. Filhos não chamam agentes. Apenas um condutor escreve.
+Cada filho recebe escopo, aceite e saída até 400 palavras. O condutor acompanha
+progresso, tempo e uso, respeita cancelamento e limites explícitos da tarefa e
+continua enquanto houver alternativa permitida. Repetição improdutiva exige
+diagnóstico e mudança de abordagem. Bloqueio real fica documentado com evidência
+e recuperação tentada. Filhos não chamam agentes. Apenas um condutor escreve.
 
 ## Gabarito de atendimento
 
@@ -68,7 +70,7 @@ captura de tela estática e este gabarito não comprovam chamada de modelo real.
 
 Mostre no LEIA-ME a diferença entre subagente nativo, conector externo e memória.
 O conector `../../bin/claude-worker.ps1` do kit permite revisão Opus high,
-somente leitura, com `PASSAGEM.md` sanitizado, quatro turnos e 180 segundos.
+somente leitura, com `PASSAGEM.md` sanitizado e timeout de 180 segundos.
 Só execute após pedido explícito e com o pacote de revisão preenchido. Sem
 execução, mostre como exemplo de comando, nunca como parecer recebido.
 

@@ -31,7 +31,7 @@ tempo; os papéis ficam.
 | Método | A divisão de trabalho, os limites e o porquê de cada regra | [GUIA.md](GUIA.md) |
 | Regras | Um núcleo de comportamento e o roteamento de modelos, iguais nas duas ferramentas | [regras/nucleo](regras/nucleo/README.md), `regras/CLAUDE.md`, `regras/AGENTS.md` |
 | Subagentes | Executores e revisor com modelo e esforço fixos | `config/claude-agents`, `config/codex-agents` |
-| Ciclo de qualidade | Quem fez não aprova: revisor somente leitura, no máximo duas voltas | [CICLO-DE-QUALIDADE.md](CICLO-DE-QUALIDADE.md) |
+| Ciclo de qualidade | Revisor somente leitura e verificação do condutor | [CICLO-DE-QUALIDADE.md](CICLO-DE-QUALIDADE.md) |
 | Contexto | Condutor leve, limite de janela e painel de uso | [CICLO-DE-QUALIDADE.md](CICLO-DE-QUALIDADE.md), [mods](mods/README.md) |
 | Memória | Decisões e aprendizados que valem entre conversas e entre ferramentas | [memoria](memoria/README.md) |
 | Passagem de bastão | Continuar em outra conversa ou na outra ferramenta, nos dois sentidos | [PASSAGEM-DE-BASTAO.md](PASSAGEM-DE-BASTAO.md) |
@@ -48,8 +48,10 @@ tempo; os papéis ficam.
 
 Regras que valem sempre: no máximo três subagentes ao mesmo tempo, um dono por
 arquivo, resumo de até 400 palavras, subagente não cria subagente, quem fez não
-aprova o próprio trabalho, e nada de repetição automática sem pedido e limite
-declarados. O detalhe, com os nomes exatos de modelo e de agente, está em
+aprova o próprio trabalho, e a execução continua no escopo autorizado enquanto
+houver progresso ou alternativa permitida. Limites explícitos da tarefa, custo
+aprovado e limites reais de serviço continuam valendo. O detalhe, com os nomes
+exatos de modelo e de agente, está em
 [CAMINHOS.md](CAMINHOS.md).
 
 Delegação é política de instrução, não um mecanismo que inicia processos
@@ -139,9 +141,9 @@ Copie-os para `~/.codex/agents/` e use o mecanismo de agentes da sua versão.
 Em mudança de risco médio ou alto, o resultado de quem implementou passa por um
 revisor de contexto limpo e somente leitura, com critérios de aceite escritos:
 `native-reviewer` no Claude Code, `astra_reviewer` no Codex. Reprovou, os achados
-voltam para correção, no máximo duas voltas; reprovou de novo, pare e relate. O
-condutor faz o papel de crítico e prova o resultado com teste local antes de
-aceitar. O passo a passo e os pedidos prontos estão em `CICLO-DE-QUALIDADE.md`.
+voltam para correção e nova revisão enquanto houver caminho viável dentro do
+escopo autorizado. O condutor faz o papel de crítico e prova o resultado com
+teste local antes de aceitar. O passo a passo e os pedidos prontos estão em `CICLO-DE-QUALIDADE.md`.
 
 ### Skills
 
@@ -186,7 +188,7 @@ Este adaptador chama um executável de terminal. O exercício inicial no aplicat
 Copie `bin/claude-worker.ps1` para uma pasta local de scripts. Exemplo de revisão:
 
 ```powershell
-powershell -NoProfile -File .\bin\claude-worker.ps1 -TaskFile .\pacote.md -Workspace C:\trabalho\projeto -Model claude-opus-5-5 -Effort high -MaxTurns 4 -TimeoutSeconds 180
+powershell -NoProfile -File .\bin\claude-worker.ps1 -TaskFile .\pacote.md -Workspace C:\trabalho\projeto -Model claude-opus-5-5 -Effort high -TimeoutSeconds 180
 ```
 
 O padrão é somente leitura. `-Write` autoriza escrita apenas com Sonnet, dentro do
@@ -236,11 +238,12 @@ com `-Aplicar`.
 
 ## Limites e segurança
 
-- Sem loop entre modelos. Cada pacote tem objetivo, escopo, entrega e teto.
-- Claude externo: quatro turnos por padrão, até oito em pacote definido;
-  timeout padrão de 180 segundos. Grok: quatro, até seis em volume delimitado,
-  com teto de tempo definido por quem chama.
-- Dois turnos sem progresso encerram como inconclusivo. Sínteses até 400 palavras.
+- Cada pacote tem objetivo, escopo, dono, entrega verificável e condições de parada.
+- Continue o trabalho autorizado enquanto houver progresso ou alternativa permitida.
+  Respeite cancelamento, limites explícitos da tarefa, recursos, custo financeiro
+  aprovado e limites reais do serviço. O conector Claude mantém timeout de 180 segundos.
+- Repetição improdutiva exige diagnóstico e mudança de abordagem. Bloqueio real
+  deve trazer evidência e recuperação tentada. Sínteses até 400 palavras.
 - Credenciais e dados de clientes ficam fora de Git e dos pacotes de revisão.
 - Ações públicas, financeiras, destrutivas ou irreversíveis exigem autorização
   explícita. O kit não concede autorização de commit, push ou deploy.

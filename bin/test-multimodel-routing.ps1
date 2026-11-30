@@ -111,7 +111,7 @@ Assert-True (Test-Path -LiteralPath $noHooksPath) 'Configuracao anti-hooks ausen
 $noHooks = Get-Content -LiteralPath $noHooksPath -Raw | ConvertFrom-Json
 Assert-True ($noHooks.disableAllHooks -eq $true) 'Hooks legados nao desativados'
 Assert-True ($text.fableCommand.Contains('--settings') -and $text.fableCommand.Contains('claude-nohooks.json')) 'Wrapper legado sem settings anti-hooks'
-Assert-True ($text.fableCommand.Contains('--restricted') -and $text.fableCommand.Contains('--max-turns 4')) 'Wrapper legado sem restricao e teto'
+Assert-True ($text.fableCommand.Contains('--restricted') -and -not $text.fableCommand.Contains('--max-turns')) 'Wrapper legado sem restricao ou com teto de turnos por padrao'
 $activeText = $text.GetEnumerator() | Where-Object { $_.Key -notin @('fableSkill', 'fableCommand') } | ForEach-Object { $_.Value }
 $publicText = ($activeText -join "`n") + (Get-Content -LiteralPath $files.codexConfig -Raw) + (Get-Content -LiteralPath $files.grokConfig -Raw) + (Get-Content -LiteralPath $files.grokIsolated -Raw)
 $privatePatterns = @('C:\\Users\\[^\\]+\\', 'claude-fable-5-1', 'api[_-]?key\s*=\s*"[^" ]+"', '100\.\d+\.\d+\.\d+')
